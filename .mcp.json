@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "dojazdomat": {
+      "type": "http",
+      "url": "https://dojazdomat.pl/mcp"
+    }
+  }
+}

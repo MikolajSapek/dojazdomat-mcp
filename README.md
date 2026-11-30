@@ -1,40 +1,78 @@
-# Dojazdomat MCP server
+# Dojazdomat
 
-Remote MCP server for [Dojazdomat](https://dojazdomat.pl): commute time versus rent in Warsaw. Ask an AI assistant where you can rent cheaply and still get to work in 30 minutes by public transport.
+Plugin for AI assistants that connects them to [Dojazdomat](https://dojazdomat.pl): commute time versus rent in Warsaw. Ask where you can rent cheaply and still get to work in 30 minutes, compare neighborhoods, or get links to current rental ads.
 
-Endpoint: `https://dojazdomat.pl/mcp` (Streamable HTTP, no sign-in, 60 requests per minute per IP).
+The plugin holds two things: the address of the Dojazdomat MCP server and one skill that tells the assistant how to use it. The server is hosted by Dojazdomat. Nothing is installed or run on your computer.
+
+Endpoint: `https://dojazdomat.pl/mcp` (Streamable HTTP, no sign-in, read-only, 60 requests per minute per IP). Server version 1.3.0. Warsaw only.
 
 ## Tools
 
 | Tool | What it returns |
 |---|---|
-| `find_place` | Transit stop groups and neighborhoods matching a name, with their lat/lon. |
-| `commute_time` | Door-to-door minutes by public transport plus walking, weekday morning 7-9 average, same model as the map. |
-| `rent_stats` | Asking-rent statistics (n, median, p25, p75) of rental ads within a radius of a point. |
-| `rank_neighborhoods` | Warsaw neighborhoods ranked for a workplace by median rent, commute minutes or value (rent against the typical rent nearby). |
-| `dataset_info` | Data dates, sources, listing counts per portal, method notes and caveats. |
+| `find_place` | Transit stops and neighborhoods matching a name, with their lat/lon. Start here. |
+| `commute_time` | Minutes from home to work: public transport door to door (weekday 7 to 9), bike, walk or rush-hour car. |
+| `rent_stats` | Asking-rent statistics (number of ads, median, p25, p75) within a radius of a point. |
+| `list_offers` | Links to single rental ads near a point, cheapest first: price, rooms, area, neighborhood, portal, link. |
+| `rank_neighborhoods` | Neighborhoods ranked for one workplace: median rent, commute minutes, value score, monthly cost, Pareto flag. |
+| `rank_for_two` | Neighborhoods ranked for two people who work in two places, each with their own way of travel. |
+| `compare_neighborhoods` | 2 to 4 named neighborhoods side by side: median rent, range, number of ads, commute to a workplace. |
+| `reachable_neighborhoods` | Every neighborhood from which a point is reached within N minutes, fastest first. |
+| `rent_trend` | Median asking rent per day for the city, a district or a neighborhood, and the change over the period. |
+| `rank_office_locations` | Sample offices from finne.pl ranked by a team's commute, from the employees' postcodes. |
+| `dataset_info` | Data dates, sources, number of ads per portal, method notes and caveats. |
 
-Suggested flow: `find_place`, then `rank_neighborhoods`, then `rent_stats`.
+Suggested flow: `find_place`, then `rank_neighborhoods` or `compare_neighborhoods`, then `rent_stats` or `list_offers`. Call `dataset_info` for the date of the data.
 
-The server returns aggregates only (a median needs at least 20 listings, p25 and p75 at least 10). It never returns single listings or their coordinates.
+A median is published only from a group of at least 20 ads, and the p25 to p75 range from at least 10. `list_offers` returns single ads with a link to the portal. The server never returns the coordinates of an ad or a seller's phone number. Rents are monthly asking prices in PLN, not signed leases.
 
-## Connect
+## Install
 
-**Cursor** and other clients that read `mcpServers`: copy [`mcp.json`](mcp.json) into `.cursor/mcp.json`.
+**Claude Code** (plugin: server plus skill):
 
-**Claude Code:**
-
-```bash
-claude mcp add --transport http dojazdomat https://dojazdomat.pl/mcp
+```text
+/plugin marketplace add MikolajSapek/dojazdomat-mcp
+/plugin install dojazdomat@dojazdomat
 ```
 
-**Claude (claude.ai):** Settings, Connectors, Add custom connector, URL `https://dojazdomat.pl/mcp`.
+Server only: `claude mcp add --transport http dojazdomat https://dojazdomat.pl/mcp`
 
-**Codex** (`~/.codex/config.toml`):
+**Claude (claude.ai and desktop):** Settings, Connectors, Add custom connector, URL `https://dojazdomat.pl/mcp`.
+
+**Codex** (plugin):
+
+```bash
+codex plugin marketplace add MikolajSapek/dojazdomat-mcp
+codex plugin add dojazdomat@dojazdomat
+```
+
+Server only, in `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.dojazdomat]
 url = "https://dojazdomat.pl/mcp"
 ```
 
-This repo holds the client config only. The server itself is hosted by Dojazdomat.
+**ChatGPT:** Settings, Apps & Connectors, Advanced, Developer mode, then Create: URL `https://dojazdomat.pl/mcp`, no authentication.
+
+**Cursor:** run `/add-plugin` in the agent chat and give this repository. Server only: add the `dojazdomat` entry from [`.mcp.json`](.mcp.json) to `.cursor/mcp.json`.
+
+**Other clients:** [`plugin.json`](plugin.json) and [`mcp.json`](mcp.json) follow the Agent Plugins 1.0.0 format. Any client that speaks MCP over Streamable HTTP can connect to the endpoint directly.
+
+## What the plugin does on your machine
+
+- **Reads:** nothing. The plugin does not read your files.
+- **Writes:** nothing.
+- **Runs:** nothing. There are no hooks, no commands, no local server and no installer. The skill is a Markdown file with instructions for the assistant.
+- **Connects to:** `https://dojazdomat.pl/mcp` only, when the assistant calls a tool.
+- **Sends:** the tool arguments the assistant fills in from your question: place names, coordinates, filters such as rooms or maximum rent, and, for `rank_office_locations`, the postcodes you gave. Nothing else from your conversation or your computer.
+
+The files in `tests/` and `scripts/` are for maintainers of this repository. No assistant runs them. `tests/manifest-test.sh` checks the manifests and makes one request to the endpoint above to compare the tool list; `scripts/package.sh` builds a zip of the tracked files.
+
+## Privacy and terms
+
+[Privacy](https://github.com/MikolajSapek/dojazdomat-mcp/blob/main/PRIVACY.md) and [Terms](https://github.com/MikolajSapek/dojazdomat-mcp/blob/main/TERMS.md). Problems and questions: [issues](https://github.com/MikolajSapek/dojazdomat-mcp/issues).
+
+## License
+
+MIT. See [LICENSE](LICENSE). The licence covers this repository. The data served by Dojazdomat comes from public rental portals and public transport timetables; see `dataset_info` for the sources.

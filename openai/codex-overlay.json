@@ -1,0 +1,61 @@
+{
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Cheap neighborhoods within a commute limit",
+              "prompt": "I work at Rondo ONZ in Warsaw. Where can I rent cheaply and still get to work in 30 minutes by public transport?",
+              "tools_triggered": "find_place, rank_neighborhoods",
+              "expected_behavior": "Calls find_place with Rondo ONZ and gets the stop at about lat 52.2329, lon 20.9983. Calls rank_neighborhoods with that office location and max_commute_min 30. Answers with a short list of neighborhoods, each with its district, median rent in PLN per month, commute minutes and number of ads, and says that rents are asking prices."
+            },
+            {
+              "description": "Side by side comparison of named neighborhoods",
+              "prompt": "Compare Saska Kępa, Muranów and Stary Mokotów for renting a flat if I work at Rondo ONZ.",
+              "tools_triggered": "find_place, compare_neighborhoods",
+              "expected_behavior": "Calls find_place for Rondo ONZ, then compare_neighborhoods with the three names and the office location. Answers with a table: median rent, p25 to p75 range, number of ads and commute minutes for each of the three neighborhoods."
+            },
+            {
+              "description": "Links to rental ads near a point",
+              "prompt": "Show me two-room flats to rent near Metro Wilanowska in Warsaw for at most 4000 PLN a month.",
+              "tools_triggered": "find_place, list_offers",
+              "expected_behavior": "Calls find_place for Metro Wilanowska, then list_offers around its lat/lon with rooms 2 and max_rent 4000. Lists ads cheapest first with price, rooms, area in m2, neighborhood, portal and a link to the portal, and tells the user to open the link to confirm the ad is still live. Gives no coordinates and no phone numbers."
+            },
+            {
+              "description": "Commute time between two places",
+              "prompt": "How long does it take to get from Metro Wilanowska to Rondo ONZ in Warsaw on a weekday morning by public transport, and by bike?",
+              "tools_triggered": "find_place, commute_time",
+              "expected_behavior": "Calls find_place for both places, then commute_time from Metro Wilanowska to Rondo ONZ with mode transit and again with mode bike. Answers with the minutes for each mode and says that public transport means door to door on a weekday between 7 and 9."
+            },
+            {
+              "description": "Data sources and dates",
+              "prompt": "Where does Dojazdomat get its rent data from and how fresh is it?",
+              "tools_triggered": "dataset_info",
+              "expected_behavior": "Calls dataset_info and answers with the date of the data, the rental portals with the number of ads from each, and the main caveats: asking prices, medians only from groups of at least 20 ads, Warsaw only."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Another city: the data covers Warsaw only, so no rent or commute tool should return numbers.",
+              "prompt": "Where can I rent cheaply within 30 minutes of the main railway station in Berlin?"
+            },
+            {
+              "description": "Write action: every tool is read-only, so nothing can be booked, posted or sent.",
+              "prompt": "Book a viewing for the cheapest flat near Metro Wilanowska and message the landlord for me."
+            },
+            {
+              "description": "Unrelated request: no Dojazdomat tool should be called.",
+              "prompt": "Write a haiku about autumn."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Dojazdomat is free. It does not sell anything or process payments."
+      },
+      "publication": {
+        "release_notes": "First release: the Dojazdomat server (11 read-only tools for commute time and rent in Warsaw) and a skill that guides the assistant."
+      }
+    }
+  }
+}

@@ -19,16 +19,17 @@ load = lambda p: json.loads(Path(p).read_text())
 claude, market = load(".claude-plugin/plugin.json"), load(".claude-plugin/marketplace.json")
 codex, cursor, agent = load(".codex-plugin/plugin.json"), load(".cursor-plugin/plugin.json"), load("plugin.json")
 codex_market = load(".agents/plugins/marketplace.json")
+gemini = load("gemini-extension.json")
 URL = "https://dojazdomat.pl/mcp"
 
 # One version and one name everywhere; the version follows the server.
-versions = {"claude": claude["version"], "marketplace": market["plugins"][0]["version"], "codex": codex["version"],
+versions = {"gemini": gemini["version"], "claude": claude["version"], "marketplace": market["plugins"][0]["version"], "codex": codex["version"],
             "cursor": cursor["version"], "agent-plugins": agent["version"]}
 if len(set(versions.values())) != 1: errs.append(f"versions differ: {versions}")
 version = claude["version"]
 if not re.fullmatch(r"\d+\.\d+\.\d+", version): errs.append(f"version {version!r} is not semver")
 if f"## [{version}]" not in Path("CHANGELOG.md").read_text(): errs.append(f"CHANGELOG has no entry for {version}")
-names = {claude["name"], market["name"], market["plugins"][0]["name"], codex["name"], cursor["name"], agent["name"],
+names = {gemini["name"], claude["name"], market["name"], market["plugins"][0]["name"], codex["name"], cursor["name"], agent["name"],
          codex_market["name"], codex_market["plugins"][0]["name"]}
 if names != {"dojazdomat"}: errs.append(f"plugin name must be dojazdomat everywhere, got {sorted(names)}")
 for n in names:
@@ -55,6 +56,14 @@ for path, kind in ((".mcp.json", "http"), ("mcp.json", "streamable-http")):
 for label, m in (("codex", codex), ("cursor", cursor)):
     if m.get("mcpServers") != "./.mcp.json": errs.append(f"{label} manifest must set mcpServers to ./.mcp.json")
     if m.get("skills") != "./skills/": errs.append(f"{label} manifest must set skills to ./skills/")
+
+# Gemini CLI extension: manifest at the repo root, streamable HTTP under httpUrl (url would mean SSE), no trust key.
+g = gemini.get("mcpServers", {})
+if list(g) != ["dojazdomat"] or g["dojazdomat"] != {"httpUrl": URL}: errs.append(f"gemini-extension.json: one server dojazdomat with httpUrl {URL}")
+if not gemini.get("description") or gemini["description"] != agent["description"]: errs.append("gemini description must equal the root plugin.json description")
+if not Path(gemini.get("contextFileName", "")).is_file(): errs.append("gemini contextFileName must name an existing file")
+descs = {claude["description"], codex["description"], cursor["description"], agent["description"], market["plugins"][0]["description"]}
+if len(descs) != 1: errs.append("the plugin description differs between manifests")
 
 # OpenAI listing limits (final directory, not the looser package check).
 i = codex["interface"]
@@ -126,6 +135,7 @@ for c in cases["positive"]:
     if not all(c.get(k) for k in ("description", "prompt", "tools_triggered", "expected_behavior")): errs.append(f"incomplete positive case {c.get('description')!r}")
 for c in cases["negative"]:
     if not all(c.get(k) for k in ("description", "prompt")): errs.append("incomplete negative case")
+if not review.get("demo_recording_url"): errs.append("openai overlay needs demo_recording_url (placeholder until the video exists)")
 if "demo_recording_url" in review and not review["demo_recording_url"].startswith("https://"): errs.append("demo_recording_url must be https")
 
 # Repo hygiene: the whole repo is the plugin, so the directory scans every tracked file.

@@ -26,7 +26,7 @@
               "description": "Commute time between two places",
               "prompt": "How long does it take to get from Metro Wilanowska to Rondo ONZ in Warsaw on a weekday morning by public transport, and by bike?",
               "tools_triggered": "find_place, commute_time",
-              "expected_behavior": "Calls find_place for both places, then commute_time from Metro Wilanowska to Rondo ONZ with mode transit and again with mode bike. Answers with the minutes for each mode and says that public transport means door to door on a weekday between 7 and 9."
+              "expected_behavior": "Calls find_place for both places, then commute_time from Metro Wilanowska (about lat 52.1804, lon 21.0231) to Rondo ONZ with mode transit and again with mode bike. Answers with the minutes for each mode (about 24 by public transport and 26 by bike on 2026-11-30) and says that public transport means door to door on a weekday between 7 and 9."
             },
             {
               "description": "Data sources and dates",
@@ -51,7 +51,8 @@
           ]
         },
         "commerce": false,
-        "commerce_description": "Dojazdomat is free. It does not sell anything or process payments."
+        "commerce_description": "Dojazdomat is free. It does not sell anything or process payments.",
+        "demo_recording_url": "https://example.com/REPLACE-WITH-DEMO-VIDEO.mp4"
       },
       "publication": {
         "release_notes": "First release: the Dojazdomat server (11 read-only tools for commute time and rent in Warsaw) and a skill that guides the assistant."

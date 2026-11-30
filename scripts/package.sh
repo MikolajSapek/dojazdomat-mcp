@@ -19,6 +19,8 @@ manifest = json.load(open(manifest_path))
 manifest.update(json.load(open(overlay_path)))
 json.dump(manifest, open(manifest_path, "w"), indent=2, ensure_ascii=False)
 PY
+grep -q "REPLACE-WITH-DEMO-VIDEO" openai/codex-overlay.json \
+  && echo "WARNING: demo_recording_url is still the placeholder; set the real video URL before upload" >&2
 mkdir -p dist
 rm -f "${out}"
 (cd "${stage}" && find . -type f ! -name '.DS_Store' | sed 's#^\./##' | sort | zip -q -X "${REPO_ROOT}/${out}" -@)

@@ -57,6 +57,8 @@ url = "https://dojazdomat.pl/mcp"
 
 **Cursor:** run `/add-plugin` in the agent chat and give this repository. Server only: add the `dojazdomat` entry from [`.mcp.json`](.mcp.json) to `.cursor/mcp.json`.
 
+**Gemini CLI:** `gemini extensions install https://github.com/MikolajSapek/dojazdomat-mcp`
+
 **Other clients:** [`plugin.json`](plugin.json) and [`mcp.json`](mcp.json) follow the Agent Plugins 1.0.0 format. Any client that speaks MCP over Streamable HTTP can connect to the endpoint directly.
 
 ## What the plugin does on your machine
@@ -67,7 +69,7 @@ url = "https://dojazdomat.pl/mcp"
 - **Connects to:** `https://dojazdomat.pl/mcp` only, when the assistant calls a tool.
 - **Sends:** the tool arguments the assistant fills in from your question: place names, coordinates, filters such as rooms or maximum rent, and, for `rank_office_locations`, the postcodes you gave. Nothing else from your conversation or your computer.
 
-The files in `tests/` and `scripts/` are for maintainers of this repository. No assistant runs them. `tests/manifest-test.sh` checks the manifests and makes one request to the endpoint above to compare the tool list; `scripts/package.sh` builds a zip of the tracked files.
+The files in `tests/` and `scripts/` are for maintainers of this repository. No assistant runs them. `tests/manifest-test.sh` checks the manifests and makes one request to the endpoint above to compare the tool list; `scripts/package.sh` builds a zip of the tracked files. `docs/publishing.md` is the maintainer's guide to the directories.
 
 ## Privacy and terms
 

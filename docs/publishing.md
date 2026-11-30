@@ -2,7 +2,7 @@
 
 Maintainer's guide: where Dojazdomat can be listed, what each directory asks for and the text to paste. Nothing here is submitted automatically. Listing statuses were checked on 2026-11-30.
 
-Before any submission: merge `feat/plugin-everywhere` to `main` and push. Every link below to `PRIVACY.md`, `TERMS.md` and `assets/logo.svg` points at `main` and returns 404 until then.
+Before any submission: deploy server 1.4.0 and the site (tool titles, `/regulamin`, the OpenAI token route), then merge this version to `main` and push. Until the deploy the live server reports 1.3.0 without titles and `https://dojazdomat.pl/regulamin` is 404.
 
 ## Shared texts
 
@@ -18,7 +18,7 @@ Use these wherever a form asks for them.
 - **Website:** `https://dojazdomat.pl`
 - **Documentation:** `https://github.com/MikolajSapek/dojazdomat-mcp#readme`
 - **Privacy policy:** `https://github.com/MikolajSapek/dojazdomat-mcp/blob/main/PRIVACY.md` (site policy, in Polish: `https://dojazdomat.pl/polityka-prywatnosci`)
-- **Terms:** `https://github.com/MikolajSapek/dojazdomat-mcp/blob/main/TERMS.md`
+- **Terms:** `https://dojazdomat.pl/regulamin` (Polish, on the site; live after the site deploy). English text of the same terms: `https://github.com/MikolajSapek/dojazdomat-mcp/blob/main/TERMS.md`
 - **Support:** `https://github.com/MikolajSapek/dojazdomat-mcp/issues`
 - **Logo, SVG:** `https://raw.githubusercontent.com/MikolajSapek/dojazdomat-mcp/main/assets/logo.svg`
 - **Icon, PNG 1024 px:** `.claude-plugin/icon.png`. For another size: `resvg -w 400 -h 400 assets/logo.svg logo-400.png`
@@ -34,10 +34,10 @@ Use these wherever a form asks for them.
 
 | Platform | Listed now | Kit ready | Blocked by |
 |---|---|---|---|
-| Official MCP registry | yes, 1.3.0 | nothing to do | |
+| Official MCP registry | yes, 1.3.0 | `server.json` 1.4.0 ready | `mcp-publisher publish` after the server deploy |
 | Glama | yes, 11 tools | nothing to do | |
 | Claude plugin directory | no | yes | push to `main` |
-| Claude connectors directory | no | texts ready | tools have no `title` on the live server |
+| Claude connectors directory | no | texts ready | deploy server 1.4.0 (tool titles) |
 | OpenAI (ChatGPT and Codex) | no | zip builds | domain token, demo video, verified organisation |
 | Codex marketplace from GitHub | no | yes | push to `main` |
 | Cursor Marketplace | no | entry text ready | publisher application pending |
@@ -65,8 +65,8 @@ Use these wherever a form asks for them.
 ## Claude connectors directory (remote MCP server)
 
 - **Submit at:** `https://claude.ai/directory/manage`, Submit new, MCP connector. Docs: `https://claude.com/docs/connectors/building/submission.md`.
-- **Blocker:** the docs require that every tool has a `title` and a `readOnlyHint` or `destructiveHint`. The live server sends the hints but no `title` on any of the 11 tools. Add titles on the server (a production change), then submit.
-- **Proposed titles:** `find_place` Find a place; `commute_time` Commute time; `rent_stats` Rent statistics near a point; `list_offers` Rental ads near a point; `rank_neighborhoods` Rank neighborhoods for a workplace; `rank_for_two` Rank neighborhoods for two workplaces; `compare_neighborhoods` Compare neighborhoods; `reachable_neighborhoods` Neighborhoods within N minutes; `rent_trend` Rent trend; `rank_office_locations` Rank offices for a team; `dataset_info` Data sources and dates.
+- **Blocker:** the docs require that every tool has a `title` and a `readOnlyHint` or `destructiveHint`. Server 1.4.0 sends both; the live server (1.3.0) sends the hints but no `title`. Deploy 1.4.0, check `tools/list` live, then submit.
+- **Titles in 1.4.0:** `find_place` Find a place; `commute_time` Commute time; `rent_stats` Rent statistics near a point; `list_offers` Rental ads near a point; `rank_neighborhoods` Rank neighborhoods for a workplace; `rank_for_two` Rank neighborhoods for two workplaces; `compare_neighborhoods` Compare neighborhoods; `reachable_neighborhoods` Neighborhoods within N minutes; `rent_trend` Rent trend; `rank_office_locations` Rank offices for a team; `dataset_info` Data sources and dates.
 - **Step 1, Connection:** `https://dojazdomat.pl/mcp`
 - **Step 3, Listing:** name `Dojazdomat`; one-liner: the one line above; description: the long description; categories: pick up to five from the portal's list (travel and data fit best); documentation, privacy and support: the shared links; icon: `.claude-plugin/icon.png`; slug `dojazdomat` (permanent once published).
 - **Step 4, Use cases:** the use cases above. Users need nothing before connecting. The connector reads data only.
@@ -75,20 +75,20 @@ Use these wherever a form asks for them.
 - **Step 7, Data handling:** own API; no personal health data; no sponsored content.
 - **Step 8, Test and launch:** every tool was run through MCP Inspector 2.16.0 on 2026-11-30, 11 of 11 without error. The owner should also call each tool once from Claude as a custom connector.
 - **Step 9, Compliance:** seven acknowledgments, ticked by the owner.
-- **Open point:** claude.ai calls the server from few IP addresses, and the limit is 60 requests per minute per IP.
+- **Open point:** claude.ai calls the server from few IP addresses, and the limit is 60 requests per minute per IP (server variable `DOJAZDOMAT_RATE_PER_MIN`); the shared limit is 600 per minute.
 
 ## OpenAI: ChatGPT and Codex directory
 
 - **Submit at:** OpenAI Platform, Plugins, Upload new or existing plugin.
-- **Upload:** `dist/dojazdomat-1.3.0-openai.zip`, built by `scripts/package.sh` from tracked files: `.codex-plugin/plugin.json` merged with `openai/codex-overlay.json`, `.mcp.json`, `skills/`, `assets/logo.svg`, `README.md`, `LICENSE`, `PRIVACY.md`, `TERMS.md`.
+- **Upload:** `dist/dojazdomat-1.4.0-openai.zip`, built by `scripts/package.sh` from tracked files: `.codex-plugin/plugin.json` merged with `openai/codex-overlay.json`, `.mcp.json`, `skills/`, `assets/logo.svg`, `README.md`, `LICENSE`, `PRIVACY.md`, `TERMS.md`.
 - **Listing fields:** all in `.codex-plugin/plugin.json` under `interface`. Category `Travel`; `Data & Analytics` is the alternative.
 - **Review test cases:** 5 positive and 3 negative in `openai/codex-overlay.json`, each checked against the live server on 2026-11-30.
 - **Prerequisites the owner must do:**
   1. Organisation owner with completed individual or business verification, in a global (not EU) data-residency project.
-  2. Domain verification: serve the token from the portal as plain text at `https://dojazdomat.pl/.well-known/openai-apps-challenge` (404 today; a production change).
+  2. Domain verification: serve the token from the portal as plain text at `https://dojazdomat.pl/.well-known/openai-apps-challenge` (404 today). The Caddy route is prepared in the site repo: put the token in `~/dojazdomat/secrets/openai-apps-challenge.txt` on the server.
   3. Demo video: record the five positive cases, host the MP4 on an https URL and replace `https://example.com/REPLACE-WITH-DEMO-VIDEO.mp4` in `openai/codex-overlay.json`. `scripts/package.sh` warns while the placeholder is there.
-  4. Terms URL: `TERMS.md` on `main`. `https://dojazdomat.pl/regulamin` is 404; a page on the site would be a stronger link.
-  5. Rate limit: ChatGPT calls from few IP addresses; 60 requests per minute per IP can throttle many users at once.
+  4. Terms URL: `https://dojazdomat.pl/regulamin` (in Polish; live after the site deploy). If the reviewer asks for English, use `TERMS.md` on `main`.
+  5. Rate limit: ChatGPT calls from few IP addresses; 60 requests per minute per IP can throttle many users at once. Raise `DOJAZDOMAT_RATE_PER_MIN` on the server if that happens; the shared limit of 600 per minute still protects the host.
 - **After upload:** check that the MCPs tab says the server is referenced, resolve findings, attest, submit. After approval press Publish plugin.
 
 ## Codex marketplace from GitHub
@@ -121,7 +121,7 @@ Checked locally with codex-cli 0.172.0 in a temporary `CODEX_HOME`: the plugin i
 
 ## Official MCP registry, VS Code, GitHub
 
-- **Official registry:** `io.github.MikolajSapek/dojazdomat` 1.3.0 is active and latest. `mcp-publisher validate` (1.8.1) accepts the current `server.json`. Nothing to do.
+- **Official registry:** `io.github.MikolajSapek/dojazdomat` 1.3.0 is active and latest. `mcp-publisher validate` (1.8.1) accepts the current `server.json`. After the 1.4.0 deploy: `cd ops/mcp-registry && mcp-publisher publish` in the site repo.
 - **GitHub MCP registry:** `https://github.com/mcp/io.github.MikolajSapek/dojazdomat` is 404 and its API does not return the server. No self-serve submission path was found in the docs. Not verified whether VS Code reads the official registry directly.
 
 ## Glama

@@ -55,7 +55,7 @@
         "demo_recording_url": "https://example.com/REPLACE-WITH-DEMO-VIDEO.mp4"
       },
       "publication": {
-        "release_notes": "First release: the Dojazdomat server (11 read-only tools for commute time and rent in Warsaw) and a skill that guides the assistant."
+        "release_notes": "First release: the Dojazdomat server 1.4.0 (11 read-only tools for commute time and rent in Warsaw, each with a title) and a skill that guides the assistant."
       }
     }
   }

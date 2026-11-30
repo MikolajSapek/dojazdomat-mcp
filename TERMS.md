@@ -1,6 +1,6 @@
 # Terms of use
 
-The Dojazdomat plugin is free, open-source software by Mikołaj Sapek, released under the [MIT License](LICENSE). The Dojazdomat MCP server at `https://dojazdomat.pl/mcp` is a free service. By installing the plugin or using the server you agree to these terms.
+The Dojazdomat plugin is free, open-source software by Mikołaj Sapek, released under the [MIT License](LICENSE). The Dojazdomat MCP server at `https://dojazdomat.pl/mcp` is a free service. By installing the plugin or using the server you agree to these terms. The website has its own terms, in Polish, at <https://dojazdomat.pl/regulamin>; they say the same about the server.
 
 ## What you get
 
@@ -18,7 +18,7 @@ Nothing here is financial, legal or real-estate advice. Check anything you rely 
 
 ## Fair use
 
-The server allows 60 requests per minute per IP address. Do not try to get around the limit, to rebuild the underlying set of ads through bulk queries, or to disturb the service. Access can be limited or blocked in case of abuse.
+The server allows 60 requests per minute per IP address and 600 per minute for all clients together. Do not try to get around the limit, to rebuild the underlying set of ads through bulk queries, or to disturb the service. Access can be limited or blocked in case of abuse.
 
 ## No warranty
 

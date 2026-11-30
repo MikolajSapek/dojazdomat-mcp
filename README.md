@@ -4,7 +4,7 @@ Plugin for AI assistants that connects them to [Dojazdomat](https://dojazdomat.p
 
 The plugin holds two things: the address of the Dojazdomat MCP server and one skill that tells the assistant how to use it. The server is hosted by Dojazdomat. Nothing is installed or run on your computer.
 
-Endpoint: `https://dojazdomat.pl/mcp` (Streamable HTTP, no sign-in, read-only, 60 requests per minute per IP). Server version 1.3.0. Warsaw only.
+Endpoint: `https://dojazdomat.pl/mcp` (Streamable HTTP, no sign-in, read-only, 60 requests per minute per IP, 600 per minute for all clients together). Server version 1.4.0. Warsaw only.
 
 ## Tools
 
@@ -73,7 +73,7 @@ The files in `tests/` and `scripts/` are for maintainers of this repository. No 
 
 ## Privacy and terms
 
-[Privacy](https://github.com/MikolajSapek/dojazdomat-mcp/blob/main/PRIVACY.md) and [Terms](https://github.com/MikolajSapek/dojazdomat-mcp/blob/main/TERMS.md). Problems and questions: [issues](https://github.com/MikolajSapek/dojazdomat-mcp/issues).
+[Privacy](https://github.com/MikolajSapek/dojazdomat-mcp/blob/main/PRIVACY.md) and [Terms](https://github.com/MikolajSapek/dojazdomat-mcp/blob/main/TERMS.md) (the website's terms, in Polish: <https://dojazdomat.pl/regulamin>). Problems and questions: [issues](https://github.com/MikolajSapek/dojazdomat-mcp/issues).
 
 ## License
 

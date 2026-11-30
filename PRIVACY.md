@@ -20,8 +20,8 @@ The server does not receive your conversation, your files or your identity. It h
 ## What the server keeps
 
 - **Tool arguments:** not stored. Each request is answered from data held in memory and then discarded. Request bodies are not written to logs, so place names, coordinates and postcodes are not logged. Postcodes are processed in memory only.
-- **Technical log:** one line per HTTP request with the time, the method, the path (`/mcp`), the status code and the network address of the connection as the server sees it. When a tool fails, the log also holds the name of the tool and the program error. The log is used only to diagnose faults and is not combined with other data.
-- **Rate limit:** the server counts requests per IP address (per /64 network for IPv6) to enforce 60 requests per minute. The counter lives in memory for 60 seconds and is never written to disk.
+- **Technical log:** one entry per HTTP request with the time, your IP address as the web server sees it, the method, the path (`/mcp`), the status code and the request headers, which include the name of the client program. When a tool fails, the log also holds the name of the tool and the program error. Log files are rotated and overwritten automatically. The log is used only to diagnose faults and is not combined with other data.
+- **Rate limit:** the server counts requests per IP address (per /64 network for IPv6) to enforce 60 requests per minute, and all requests together to enforce 600 per minute. The counters live in memory for 60 seconds and are never written to disk.
 
 ## Who else sees the traffic
 

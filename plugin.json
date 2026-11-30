@@ -9,7 +9,7 @@
   },
   "homepage": "https://dojazdomat.pl",
   "repository": "https://github.com/MikolajSapek/dojazdomat-mcp",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "keywords": [
     "warsaw",
     "rent",

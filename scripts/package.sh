@@ -8,7 +8,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${REPO_ROOT}"
 version="$(python3 -c 'import json; print(json.load(open(".codex-plugin/plugin.json"))["version"])')"
 out="dist/dojazdomat-${version}-openai.zip"
-files=(.codex-plugin .mcp.json skills assets README.md LICENSE PRIVACY.md TERMS.md)
+files=(.codex-plugin .mcp.json skills assets README.md LICENSE NOTICE PRIVACY.md TERMS.md)
 
 stage="$(mktemp -d)"; trap 'rm -rf "${stage}"' EXIT
 git ls-files "${files[@]}" | rsync -a --files-from=- . "${stage}/"

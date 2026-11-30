@@ -38,7 +38,7 @@ for n in names:
 for label, m in (("claude", claude), ("codex", codex), ("cursor", cursor), ("agent-plugins", agent)):
     if not m.get("description") or len(m["description"]) > 1024: errs.append(f"{label} description missing or over 1024")
     if not m.get("author", {}).get("name"): errs.append(f"{label} author.name missing")
-    if m.get("license") != "MIT": errs.append(f"{label} license must be MIT")
+    if m.get("license") != "Apache-2.0": errs.append(f"{label} license must be Apache-2.0")
 if set(cursor["author"]) - {"name", "email"}: errs.append("cursor author allows only name and email")
 if agent.get("$schema") != "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json": errs.append("root plugin.json $schema")
 if set(agent) - {"$schema", "name", "version", "description", "author", "homepage", "repository", "license", "keywords", "extensions"}:

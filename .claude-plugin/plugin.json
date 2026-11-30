@@ -14,7 +14,7 @@
   "privacyPolicyUrl": "https://github.com/MikolajSapek/dojazdomat-mcp/blob/main/PRIVACY.md",
   "termsOfServiceUrl": "https://dojazdomat.pl/regulamin",
   "supportUrl": "https://github.com/MikolajSapek/dojazdomat-mcp/issues",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "keywords": [
     "warsaw",
     "rent",

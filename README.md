@@ -77,4 +77,4 @@ The files in `tests/` and `scripts/` are for maintainers of this repository. No 
 
 ## License
 
-MIT. See [LICENSE](LICENSE). The licence covers this repository. The data served by Dojazdomat comes from public rental portals and public transport timetables; see `dataset_info` for the sources.
+Apache 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). The licence covers this repository. The data served by Dojazdomat comes from public rental portals and public transport timetables; see `dataset_info` for the sources.

@@ -2,6 +2,10 @@
 
 The plugin version follows the version of the Dojazdomat MCP server.
 
+## [1.6.0]
+
+- Server 1.6.0: five tools (`rank_neighborhoods`, `reachable_neighborhoods`, `rank_for_two`, `compare_neighborhoods`, `list_offers`) can show an interactive map in clients that support MCP Apps (Claude, ChatGPT, VS Code). Clients without MCP Apps get the same text and JSON as before. The map shows neighbourhoods and the search radius, never single ad positions.
+
 ## [1.4.0]
 
 - Server 1.4.0: every tool has a human `title` next to its read-only annotations, as the Claude and ChatGPT directories require.

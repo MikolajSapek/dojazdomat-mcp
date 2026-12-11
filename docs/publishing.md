@@ -34,11 +34,11 @@ Use these wherever a form asks for them.
 
 | Platform | Listed now | Kit ready | Blocked by |
 |---|---|---|---|
-| Official MCP registry | yes, 1.3.0 | `server.json` 1.4.0 ready | `mcp-publisher publish` after the server deploy |
+| Official MCP registry | yes, 1.6.0 | done | |
 | Glama | yes, 11 tools | nothing to do | |
 | Claude plugin directory | no | yes | push to `main` |
-| Claude connectors directory | no | texts ready | deploy server 1.4.0 (tool titles) |
-| OpenAI (ChatGPT and Codex) | no | zip builds | domain token, demo video, verified organisation |
+| Claude connectors directory | filed 2026-12-11, in review | form filled from the texts below | Anthropic review |
+| OpenAI (ChatGPT and Codex) | draft 1.6.0 uploaded 2026-12-11; domain verified, MCP scan 11 tools, no findings | zip builds (auth type none added to the upload copy) | owner presses Submit for review; demo video if asked |
 | Codex marketplace from GitHub | no | yes | push to `main` |
 | Cursor Marketplace | no | entry text ready | publisher application pending |
 | cursor.directory | hidden, scan failed | yes | Cursor admin re-run, issue 496 |

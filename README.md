@@ -22,9 +22,24 @@ Endpoint: `https://dojazdomat.pl/mcp` (Streamable HTTP, no sign-in, read-only, 6
 | `rank_office_locations` | Sample offices from finne.pl ranked by a team's commute, from the employees' postcodes. |
 | `dataset_info` | Data dates, sources, number of ads per portal, method notes and caveats. |
 
+**Map view:** in clients that support MCP Apps (Claude, ChatGPT, VS Code), `rank_neighborhoods`, `reachable_neighborhoods`, `rank_for_two`, `compare_neighborhoods` and `list_offers` also show an interactive map of the result. Other clients get the same text and JSON. `list_offers` shows the search radius and a list, never ad positions.
+
 Suggested flow: `find_place`, then `rank_neighborhoods` or `compare_neighborhoods`, then `rent_stats` or `list_offers`. Call `dataset_info` for the date of the data.
 
 A median is published only from a group of at least 20 ads, and the p25 to p75 range from at least 10. `list_offers` returns single ads with a link to the portal. The server never returns the coordinates of an ad or a seller's phone number. Rents are monthly asking prices in PLN, not signed leases.
+
+## Where to get it
+
+| Platform | How | Status |
+|---|---|---|
+| Claude (claude.ai, desktop, mobile) | Custom connector, URL `https://dojazdomat.pl/mcp` | Claude connectors directory: in review (filed 2026-12-11) |
+| Claude Code | Plugin from this repository, or `claude mcp add` | Available |
+| ChatGPT | Developer mode connector, URL `https://dojazdomat.pl/mcp` | OpenAI plugin directory: version 1.6.0 uploaded, domain verified, waiting for review |
+| Codex | Plugin from this repository | Available |
+| Cursor, Gemini CLI | Plugin from this repository | Available |
+| Any MCP client | Streamable HTTP, `https://dojazdomat.pl/mcp` | Listed in the [official MCP registry](https://registry.modelcontextprotocol.io) as `io.github.MikolajSapek/dojazdomat` 1.6.0 |
+
+Until a directory listing is approved, add Dojazdomat by URL as shown below.
 
 ## Install
 

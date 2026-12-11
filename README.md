@@ -32,14 +32,14 @@ A median is published only from a group of at least 20 ads, and the p25 to p75 r
 
 | Platform | How | Status |
 |---|---|---|
-| Claude (claude.ai, desktop, mobile) | Custom connector, URL `https://dojazdomat.pl/mcp` | Claude connectors directory: in review (filed 2026-12-11) |
+| Claude (claude.ai, desktop, mobile) | Settings, Connectors, Browse connectors, search **Dojazdomat**, Connect | Published in the Claude connectors directory (2026-12-11) |
 | Claude Code | Plugin from this repository, or `claude mcp add` | Available |
 | ChatGPT | Developer mode connector, URL `https://dojazdomat.pl/mcp` | OpenAI plugin directory: version 1.6.0 uploaded, domain verified, waiting for review |
 | Codex | Plugin from this repository | Available |
 | Cursor, Gemini CLI | Plugin from this repository | Available |
 | Any MCP client | Streamable HTTP, `https://dojazdomat.pl/mcp` | Listed in the [official MCP registry](https://registry.modelcontextprotocol.io) as `io.github.MikolajSapek/dojazdomat` 1.6.0 |
 
-Until a directory listing is approved, add Dojazdomat by URL as shown below.
+In Claude, take Dojazdomat from the connectors directory: no URL needed. Elsewhere, add it by URL as shown below.
 
 ## Install
 
@@ -52,7 +52,7 @@ Until a directory listing is approved, add Dojazdomat by URL as shown below.
 
 Server only: `claude mcp add --transport http dojazdomat https://dojazdomat.pl/mcp`
 
-**Claude (claude.ai and desktop):** Settings, Connectors, Add custom connector, URL `https://dojazdomat.pl/mcp`.
+**Claude (claude.ai and desktop):** Settings, Connectors, Browse connectors, search Dojazdomat, Connect. Manual alternative: Add custom connector, URL `https://dojazdomat.pl/mcp`.
 
 **Codex** (plugin):
 

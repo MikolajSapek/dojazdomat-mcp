@@ -19,6 +19,16 @@ manifest = json.load(open(manifest_path))
 manifest.update(json.load(open(overlay_path)))
 json.dump(manifest, open(manifest_path, "w"), indent=2, ensure_ascii=False)
 PY
+# OpenAI review needs the auth mode on the server entry; only the upload copy gets it, because Codex CLI
+# rejects an `extensions` key in the repo's .mcp.json ("unknown field `extensions`").
+python3 - "${stage}/.mcp.json" <<'PY'
+import json, sys
+path = sys.argv[1]
+cfg = json.load(open(path))
+for server in cfg["mcpServers"].values():
+    server.setdefault("extensions", {})["com.openai"] = {"auth": {"type": "none"}}
+json.dump(cfg, open(path, "w"), indent=2)
+PY
 grep -q "REPLACE-WITH-DEMO-VIDEO" openai/codex-overlay.json \
   && echo "WARNING: demo_recording_url is still the placeholder; set the real video URL before upload" >&2
 mkdir -p dist

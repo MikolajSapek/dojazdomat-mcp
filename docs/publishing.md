@@ -37,7 +37,7 @@ Use these wherever a form asks for them.
 | Official MCP registry | yes, 1.6.0 | done | |
 | Glama | yes, 11 tools | nothing to do | |
 | Claude plugin directory | no | yes | push to `main` |
-| Claude connectors directory | yes, published 2026-12-11 | done | |
+| Claude connectors directory | submitted 2026-12-11; panel says Published, but not in public search on 2026-12-12 | done | wait for the public listing |
 | OpenAI (ChatGPT and Codex) | draft 1.6.0 uploaded 2026-12-11; domain verified, MCP scan 11 tools, no findings | zip builds (auth type none added to the upload copy) | owner presses Submit for review; demo video if asked |
 | Codex marketplace from GitHub | no | yes | push to `main` |
 | Cursor Marketplace | no | entry text ready | publisher application pending |

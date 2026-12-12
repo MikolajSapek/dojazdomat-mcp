@@ -4,7 +4,7 @@ Plugin for AI assistants that connects them to [Dojazdomat](https://dojazdomat.p
 
 The plugin holds two things: the address of the Dojazdomat MCP server and one skill that tells the assistant how to use it. The server is hosted by Dojazdomat. Nothing is installed or run on your computer.
 
-Endpoint: `https://dojazdomat.pl/mcp` (Streamable HTTP, no sign-in, read-only, 60 requests per minute per IP, 600 per minute for all clients together). Server version 1.6.0. Warsaw only.
+Endpoint: `https://dojazdomat.pl/mcp` (Streamable HTTP, no sign-in, read-only, 60 requests per minute per IP, 600 per minute for all clients together). Server version 1.7.0. Warsaw only.
 
 ## Tools
 
@@ -21,8 +21,10 @@ Endpoint: `https://dojazdomat.pl/mcp` (Streamable HTTP, no sign-in, read-only, 6
 | `rent_trend` | Median asking rent per day for the city, a district or a neighborhood, and the change over the period. |
 | `rank_office_locations` | Sample offices from finne.pl ranked by a team's commute, from the employees' postcodes. |
 | `dataset_info` | Data dates, sources, number of ads per portal, method notes and caveats. |
+| `show_map` | Draws a ranking, reach, comparison or offer list on an interactive map with the site's commute colours and rail lines, plus ad links under the map. The assistant calls it after its answer, when you ask for the map. |
+| `map_layers` | Data for that map only (commute colours, lines); hidden from the model in hosts that support MCP Apps. |
 
-**Map view:** in clients that support MCP Apps (Claude, ChatGPT, VS Code), `rank_neighborhoods`, `reachable_neighborhoods`, `rank_for_two`, `compare_neighborhoods` and `list_offers` also show an interactive map of the result. Other clients get the same text and JSON. `list_offers` shows the search radius and a list, never ad positions.
+**Answer first, map on request:** the assistant first gives its recommendation with `top_offers` (one ad link from each of the top 5 neighborhoods), asks whether you commute by public transport or by car when you did not say, and then asks whether to open the map. In clients that support MCP Apps (Claude, ChatGPT, VS Code) `show_map` draws the result with the commute colours, metro, tram and rail lines of dojazdomat.pl. Other clients get the same text and JSON. Offers never show their position, only the link.
 
 Suggested flow: `find_place`, then `rank_neighborhoods` or `compare_neighborhoods`, then `rent_stats` or `list_offers`. Call `dataset_info` for the date of the data.
 

@@ -2,6 +2,10 @@
 
 The plugin version follows the version of the Dojazdomat MCP server.
 
+## [1.7.1]
+
+- `show_map` returns no data to the model, only the map. Assistants now give the recommendation first and open the map only after the person says yes.
+
 ## [1.7.0]
 
 - The assistant answers first: best neighborhoods plus `top_offers`, one ad link from each of the top 5 neighborhoods, in `rank_neighborhoods`, `rank_for_two` and `reachable_neighborhoods`.

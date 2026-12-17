@@ -41,7 +41,8 @@ A median is published only from a group of at least 20 ads, and the p25 to p75 r
 | ChatGPT | Developer mode connector, URL `https://dojazdomat.pl/mcp` | OpenAI plugin directory: version 1.6.0 uploaded, domain verified, waiting for review |
 | Codex | Plugin from this repository | Available |
 | Cursor, Gemini CLI, Qwen Code | Plugin or extension from this repository | Available |
-| Google Antigravity, OpenCode, Amp, Cline, Warp, JetBrains | Add the server by URL (snippets below) | Available |
+| Google Antigravity | Plugin from this repository (`agy plugin install`), or the server by URL | Available; submitted to the Antigravity marketplace |
+| OpenCode, Amp, Cline, Warp, JetBrains | Add the server by URL (snippets below) | Available |
 | Any MCP client | Streamable HTTP, `https://dojazdomat.pl/mcp` | Listed in the [official MCP registry](https://registry.modelcontextprotocol.io) as `io.github.MikolajSapek/dojazdomat` 1.8.0 |
 
 In Claude, take Dojazdomat from the connectors directory: no URL needed. Elsewhere, add it by URL as shown below.

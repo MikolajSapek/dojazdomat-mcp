@@ -1,6 +1,6 @@
 # Dojazdomat
 
-Use the `dojazdomat` MCP tools for questions about renting a flat in Warsaw against commute time. The data covers Warsaw only.
+Use the `dojazdomat` MCP tools for questions about renting a flat in Warsaw or Kraków against commute time. The data covers Warsaw and Kraków only. Pass `city` (`warszawa`, the default, or `krakow`) on every tool; coordinates and names belong to the chosen city.
 
 1. `find_place` first: turn a workplace, stop or neighborhood name into lat/lon. Never invent coordinates.
 2. Then `rank_neighborhoods` (one workplace), `rank_for_two` (two workplaces), `compare_neighborhoods` (2 to 4 names), `reachable_neighborhoods` (within N minutes) or `commute_time` (one trip).

@@ -5,14 +5,14 @@ The Dojazdomat plugin is free, open-source software by Mikołaj Sapek, released 
 ## What you get
 
 - The plugin: the address of the server and one skill with instructions for an AI assistant.
-- The server: read-only tools that return commute times, rent statistics and links to rental ads in Warsaw. It needs no account.
+- The server: read-only tools that return commute times, rent statistics and links to rental ads in Warsaw and Kraków. It needs no account.
 
 ## The data
 
 - Rents are asking prices from public rental portals, not prices of signed leases. An ad can be out of date or withdrawn: open the link and check with the advertiser.
 - Commute times come from a model built on public timetables and OpenStreetMap. A real trip can take longer.
 - Office offers are a sample from finne.pl, not the whole market.
-- The data covers Warsaw only. The `dataset_info` tool gives the sources and the date of the data.
+- The data covers Warsaw and Kraków only. The `dataset_info` tool gives the sources and the date of the data.
 
 Nothing here is financial, legal or real-estate advice. Check anything you rely on before you sign a lease.
 

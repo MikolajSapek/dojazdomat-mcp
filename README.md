@@ -1,10 +1,10 @@
 # Dojazdomat
 
-Plugin for AI assistants that connects them to [Dojazdomat](https://dojazdomat.pl): commute time versus rent in Warsaw. Ask where you can rent cheaply and still get to work in 30 minutes, compare neighborhoods, or get links to current rental ads.
+Plugin for AI assistants that connects them to [Dojazdomat](https://dojazdomat.pl): commute time versus rent in Warsaw and Kraków. Ask where you can rent cheaply and still get to work in 30 minutes, compare neighborhoods, or get links to current rental ads.
 
 The plugin holds two things: the address of the Dojazdomat MCP server and one skill that tells the assistant how to use it. The server is hosted by Dojazdomat. Nothing is installed or run on your computer.
 
-Endpoint: `https://dojazdomat.pl/mcp` (Streamable HTTP, no sign-in, read-only, 60 requests per minute per IP, 600 per minute for all clients together). Server version 1.7.1. Warsaw only.
+Endpoint: `https://dojazdomat.pl/mcp` (Streamable HTTP, no sign-in, read-only, 60 requests per minute per IP, 600 per minute for all clients together). Server version 1.8.0. Warsaw and Kraków; every tool takes an optional `city` argument (`warszawa`, the default, or `krakow`).
 
 ## Tools
 
@@ -25,6 +25,8 @@ Endpoint: `https://dojazdomat.pl/mcp` (Streamable HTTP, no sign-in, read-only, 6
 | `map_layers` | Data for that map only (commute colours, lines); hidden from the model in hosts that support MCP Apps. |
 
 **Answer first, map on request:** the assistant first gives its recommendation with `top_offers` (one ad link from each of the top 5 neighborhoods), asks whether you commute by public transport or by car when you did not say, and then asks whether to open the map. In clients that support MCP Apps (Claude, ChatGPT, VS Code) `show_map` draws the result with the commute colours, metro, tram and rail lines of dojazdomat.pl. Other clients get the same text and JSON. Offers never show their position, only the link.
+
+Cities: pass `city` (`warszawa` or `krakow`) on every tool; names, coordinates and neighborhoods belong to the chosen city, and a point outside its area is rejected. Warsaw spans lat 51.98 to 52.48, lon 20.62 to 21.48; Kraków lat 49.92 to 50.15, lon 19.76 to 20.24.
 
 Suggested flow: `find_place`, then `rank_neighborhoods` or `compare_neighborhoods`, then `rent_stats` or `list_offers`. Call `dataset_info` for the date of the data.
 

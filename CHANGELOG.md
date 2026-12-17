@@ -2,6 +2,11 @@
 
 The plugin version follows the version of the Dojazdomat MCP server.
 
+## [1.8.0]
+
+- Kraków. Server 1.8.0 covers Warsaw and Kraków: every tool takes an optional `city` argument (`warszawa`, the default, or `krakow`). Commute times, rent medians, ad links, the trend and `rank_office_locations` work in both cities. Kraków bounds: lat 49.92 to 50.15, lon 19.76 to 20.24.
+- The skill, the manifests and the listing texts say Warsaw and Kraków.
+
 ## [1.7.1]
 
 - `show_map` returns no data to the model, only the map. Assistants now give the recommendation first and open the map only after the person says yes.

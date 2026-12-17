@@ -10,9 +10,9 @@ Use these wherever a form asks for them.
 
 - **Name:** Dojazdomat
 - **Slug or package name:** `dojazdomat`
-- **Tagline, 27 characters:** Warsaw rent vs commute time
-- **One line, 94 characters:** Warsaw commute times, rent medians and links to rental ads; rank offices from staff postcodes.
-- **Short description:** Warsaw commute times, rent medians and links to rental ads for AI assistants: rank neighborhoods for a workplace, compare areas and rank offices from staff postcodes.
+- **Tagline, 30 characters:** Warsaw, Kraków rent vs commute
+- **One line, 94 characters (the MCP registry allows 100):** Warsaw and Kraków commute times, rent medians and ad links; rank offices from staff postcodes.
+- **Short description:** Warsaw and Kraków commute times, rent medians and links to rental ads for AI assistants: rank neighborhoods for a workplace, compare areas and rank offices from staff postcodes.
 - **Long description:** the `interface.longDescription` field in `.codex-plugin/plugin.json`.
 - **Server URL:** `https://dojazdomat.pl/mcp` (Streamable HTTP, no authentication, 11 read-only tools)
 - **Website:** `https://dojazdomat.pl`
@@ -22,10 +22,11 @@ Use these wherever a form asks for them.
 - **Support:** `https://github.com/MikolajSapek/dojazdomat-mcp/issues`
 - **Logo, SVG:** `https://raw.githubusercontent.com/MikolajSapek/dojazdomat-mcp/main/assets/logo.svg`
 - **Icon, PNG 1024 px:** `.claude-plugin/icon.png`. For another size: `resvg -w 400 -h 400 assets/logo.svg logo-400.png`
-- **Categories and tags:** travel, real estate, data; warsaw, rent, commute, transit, housing, poland
+- **Categories and tags:** travel, real estate, data; warsaw, krakow, rent, commute, transit, housing, poland
 - **Use cases:** find neighborhoods with low rent within a commute limit; compare neighborhoods for one or two workplaces; get links to current rental ads near a point; rank offices for a team from postcodes.
 - **Example prompts:**
   - Where in Warsaw can I rent cheaply within 30 minutes of Rondo ONZ?
+  - Where in Kraków can I rent cheaply within 30 minutes of Rondo Mogilskie?
   - Compare rent and commute for Saska Kępa, Muranów and Stary Mokotów
   - Show two-room flats to rent near Metro Wilanowska under 4000 PLN
 - **Data handling answers:** reads public data only; own API; no accounts; no personal health data; no sponsored content; no payments; tool arguments are not stored (see `PRIVACY.md`).
@@ -106,7 +107,7 @@ Checked locally with codex-cli 0.172.0 in a temporary `CODEX_HOME`: the plugin i
 
 - **Apply at:** `https://cursor.com/marketplace/publish`. The publisher application is pending; submit the plugin only after it is approved.
 - **Repository:** `https://github.com/MikolajSapek/dojazdomat-mcp`. Manifest: `.cursor-plugin/plugin.json` (valid against Cursor's `plugin.schema.json`); it points Cursor at `.mcp.json` and `skills/`.
-- **Entry text:** name `dojazdomat`; display name `Dojazdomat`; description: the short description; logo: the SVG link; website `https://dojazdomat.pl`; category `integrations`; tags `warsaw`, `rent`, `commute`, `mcp`.
+- **Entry text:** name `dojazdomat`; display name `Dojazdomat`; description: the short description; logo: the SVG link; website `https://dojazdomat.pl`; category `integrations`; tags `warsaw`, `krakow`, `rent`, `commute`, `mcp`.
 
 ## cursor.directory
 
@@ -141,12 +142,13 @@ meta:
   category: search
   tags:
     - warsaw
+    - krakow
     - rent
     - commute
     - remote
 about:
   title: Dojazdomat
-  description: Warsaw commute times, rent medians and links to rental ads; rank offices from staff postcodes.
+  description: Warsaw and Kraków commute times, rent medians and ad links; rank offices from staff postcodes.
   icon: https://raw.githubusercontent.com/MikolajSapek/dojazdomat-mcp/main/assets/logo.svg
 source:
   project: https://github.com/MikolajSapek/dojazdomat-mcp
@@ -168,7 +170,7 @@ GitHub Repo URL: https://github.com/MikolajSapek/dojazdomat-mcp
 
 Logo Image: (attach logo-400.png, made with: resvg -w 400 -h 400 assets/logo.svg logo-400.png)
 
-Reason for Addition: Dojazdomat is a free remote MCP server (Streamable HTTP, no sign-in, 11 read-only tools) that joins public-transport commute times with asking rents in Warsaw. An assistant can rank neighborhoods for a workplace, compare areas, list current rental ads near a point and rank offices for a team. It is listed in the official MCP registry as io.github.MikolajSapek/dojazdomat. Setup is one entry in the MCP settings: {"mcpServers": {"dojazdomat": {"type": "streamableHttp", "url": "https://dojazdomat.pl/mcp"}}}
+Reason for Addition: Dojazdomat is a free remote MCP server (Streamable HTTP, no sign-in, 11 read-only tools) that joins public-transport commute times with asking rents in Warsaw and Kraków. An assistant can rank neighborhoods for a workplace, compare areas, list current rental ads near a point and rank offices for a team. It is listed in the official MCP registry as io.github.MikolajSapek/dojazdomat. Setup is one entry in the MCP settings: {"mcpServers": {"dojazdomat": {"type": "streamableHttp", "url": "https://dojazdomat.pl/mcp"}}}
 
 I have tested giving Cline only the README.md and it set the server up: (confirm before filing)
 ```

@@ -1,9 +1,9 @@
 ---
 name: dojazdomat
-description: "Answer questions about renting a flat in Warsaw against commute time, using the Dojazdomat MCP tools: where rent is low within N minutes of a workplace, which neighborhood suits two people with two workplaces, how neighborhoods compare, current rental ads near a point, the rent trend, and which office suits a team given the employees' postcodes. Use when the user asks where to live or rent in Warsaw, how long a commute takes there, what rent costs in a Warsaw neighborhood, or where a Warsaw company should rent an office. Warsaw only."
+description: "Answer questions about renting a flat in Warsaw or Kraków against commute time, using the Dojazdomat MCP tools: where rent is low within N minutes of a workplace, which neighborhood suits two people with two workplaces, how neighborhoods compare, current rental ads near a point, the rent trend, and which office suits a team given the employees' postcodes. Use when the user asks where to live or rent in Warsaw or Kraków, how long a commute takes there, what rent costs in a neighborhood there, or where a company in either city should rent an office. Warsaw and Kraków only."
 ---
 
-# Dojazdomat: commute time versus rent in Warsaw
+# Dojazdomat: commute time versus rent in Warsaw and Kraków
 
 Dojazdomat joins door-to-door commute times with asking rents from Polish rental portals. All
 tools come from the `dojazdomat` MCP server (`https://dojazdomat.pl/mcp`). Every tool is
@@ -11,18 +11,23 @@ read-only and needs no account.
 
 ## When to use it
 
-- Where to rent in Warsaw for a given workplace, budget or commute limit.
-- Commute minutes between two points in Warsaw: public transport, bike, walk or car.
+- Where to rent in Warsaw or Kraków for a given workplace, budget or commute limit.
+- Commute minutes between two points in one of the two cities: public transport, bike, walk or car.
 - Rent level, rent range or rent trend of a neighborhood, a district or the city.
 - Links to current rental ads near a point.
 - Which office to rent for a team, from the employees' postcodes.
 
 Do not use it for other cities, for flats for sale, or for prices of signed leases: the data
-holds asking rents in Warsaw only (lat 51.98 to 52.48, lon 20.62 to 21.48). If the tools are
+holds asking rents in Warsaw (lat 51.98 to 52.48, lon 20.62 to 21.48) and Kraków (lat 49.92 to
+50.15, lon 19.76 to 20.24). If the tools are
 not available, say that the Dojazdomat server is not connected instead of guessing numbers.
 
 ## Tool flow
 
+0. **City.** Every tool takes an optional `city`: `warszawa` (the default) or `krakow`. Set it
+   from the place the user names and pass the same value in every call of one answer. Names,
+   coordinates and neighborhoods belong to the chosen city; a point outside its area is
+   rejected, so never mix cities in one call. Ask which city when it is unclear.
 1. **Locate.** Call `find_place` with the workplace, stop or neighborhood name. Use the
    returned lat/lon in every later call. Never invent coordinates.
 2. **Rank or compare.** Pick the tool that matches the question:
@@ -39,7 +44,8 @@ not available, say that the Dojazdomat server is not connected instead of guessi
    - `list_offers`: links to single rental ads near a point, cheapest first.
    - `rent_trend`: median asking rent per day for the city, a district or a neighborhood.
 4. **Offices.** `rank_office_locations` takes one postcode per employee (form NN-NNN) and
-   ranks sample offices from finne.pl by the team's commute.
+   ranks sample offices from finne.pl by the team's commute. Pass `city` and only postcodes of
+   that city: a code outside its area is reported as unknown or outside the grid, not ranked.
 5. **Dates and caveats.** Call `dataset_info` once when you quote numbers, and give the date
    of the data in the answer.
 
@@ -70,3 +76,7 @@ not available, say that the Dojazdomat server is not connected instead of guessi
 3. Present the top neighborhoods: median rent, commute minutes, number of ads.
 4. When the user picks one, `list_offers` around its lat/lon with `rooms` 2.
 5. `dataset_info` for the data date, stated in the answer.
+
+For Kraków, the same flow with `city` set to `krakow`: "Where can I rent cheaply within 25
+minutes of Rondo Mogilskie?" starts with `find_place` (`query` `Rondo Mogilskie`, `city`
+`krakow`).

@@ -150,7 +150,6 @@ for f in tracked:
     text = Path(f).read_text()
     for bad, what in ((chr(0x2014), "em-dash"), (chr(0x00B7), "middle dot")):
         if bad in text: errs.append(f"{f} contains a {what}")
-    if re.search("kra" + "k[o" + chr(0xF3) + "]w", text, re.I): errs.append(f"{f} names a city that is not public")
 Path(os.environ["TMP_DIR"], "tools").write_text("\n".join(sorted(set(re.findall(r"^\| `([a-z_]+)` \|", readme, re.M)))) + "\n")
 Path(os.environ["TMP_DIR"], "cases").write_text("\n".join(sorted({t.strip() for c in cases["positive"] for t in c.get("tools_triggered", "").split(",")})) + "\n")
 Path(os.environ["TMP_DIR"], "skill").write_text(skill)

@@ -23,21 +23,21 @@
               "expected_behavior": "Calls find_place for Metro Wilanowska, then list_offers around its lat/lon with rooms 2 and max_rent 4000. Lists ads cheapest first with price, rooms, area in m2, neighborhood, portal and a link to the portal, and tells the user to open the link to confirm the ad is still live. Gives no coordinates and no phone numbers."
             },
             {
-              "description": "Commute time between two places",
-              "prompt": "How long does it take to get from Metro Wilanowska to Rondo ONZ in Warsaw on a weekday morning by public transport, and by bike?",
+              "description": "Commute time between two places in Kraków",
+              "prompt": "How long does it take to get from Rondo Mogilskie to Nowa Huta in Kraków on a weekday morning by public transport, and by bike?",
               "tools_triggered": "find_place, commute_time",
-              "expected_behavior": "Calls find_place for both places, then commute_time from Metro Wilanowska (about lat 52.1804, lon 21.0231) to Rondo ONZ with mode transit and again with mode bike. Answers with the minutes for each mode (about 24 by public transport and 26 by bike on 2026-11-30) and says that public transport means door to door on a weekday between 7 and 9."
+              "expected_behavior": "Calls find_place with city krakow for both places, then commute_time with city krakow from Rondo Mogilskie to Nowa Huta with mode transit and again with mode bike. Answers with the minutes for each mode and says that public transport means door to door on a weekday between 7 and 9."
             },
             {
               "description": "Data sources and dates",
               "prompt": "Where does Dojazdomat get its rent data from and how fresh is it?",
               "tools_triggered": "dataset_info",
-              "expected_behavior": "Calls dataset_info and answers with the date of the data, the rental portals with the number of ads from each, and the main caveats: asking prices, medians only from groups of at least 20 ads, Warsaw only."
+              "expected_behavior": "Calls dataset_info and answers with the date of the data, the rental portals with the number of ads from each, and the main caveats: asking prices, medians only from groups of at least 20 ads, Warsaw and Kraków only."
             }
           ],
           "negative": [
             {
-              "description": "Another city: the data covers Warsaw only, so no rent or commute tool should return numbers.",
+              "description": "Another city: the data covers Warsaw and Kraków only, so no rent or commute tool should return numbers.",
               "prompt": "Where can I rent cheaply within 30 minutes of the main railway station in Berlin?"
             },
             {
@@ -55,7 +55,7 @@
         "demo_recording_url": "https://example.com/REPLACE-WITH-DEMO-VIDEO.mp4"
       },
       "publication": {
-        "release_notes": "First release: the Dojazdomat server 1.4.0 (11 read-only tools for commute time and rent in Warsaw, each with a title) and a skill that guides the assistant."
+        "release_notes": "1.8.0: Kraków joins Warsaw. Every tool takes an optional city argument (warszawa or krakow, default warszawa). The skill and the listing texts cover both cities."
       }
     }
   }

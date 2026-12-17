@@ -48,6 +48,10 @@ not available, say that the Dojazdomat server is not connected instead of guessi
    that city: a code outside its area is reported as unknown or outside the grid, not ranked.
 5. **Dates and caveats.** Call `dataset_info` once when you quote numbers, and give the date
    of the data in the answer.
+6. **Map, only on request.** After the recommendation, ask whether to open the map. If the
+   user says yes, call `show_map` with the same tool name and arguments you used before. It
+   draws the result and returns no new data. `map_layers` is called by the map view itself,
+   never by you.
 
 ## Rules for the answer
 

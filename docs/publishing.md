@@ -116,7 +116,7 @@ Checked locally with codex-cli 0.172.0 in a temporary `CODEX_HOME`: the plugin i
 
 ## Gemini CLI extensions gallery
 
-- **Files:** `gemini-extension.json` and `GEMINI.md` at the repository root. `gemini extensions validate .` passes on gemini 0.46.0.
+- **Files:** `gemini-extension.json` at the repository root, context file `rules/GEMINI.md` (Antigravity also loads plugin rules from `rules/`). `gemini extensions validate .` passes on gemini 0.46.0.
 - **No form.** The gallery crawls GitHub daily. The owner must: push; add the topic `gemini-cli-extension` to the repository's About section; tag the repository (for example `v1.3.0`).
 - **Install:** `gemini extensions install https://github.com/MikolajSapek/dojazdomat-mcp`
 

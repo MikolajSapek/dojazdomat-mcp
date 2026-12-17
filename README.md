@@ -91,7 +91,7 @@ url = "https://dojazdomat.pl/mcp"
 }
 ```
 
-Skill: `npx skills add MikolajSapek/dojazdomat-mcp -a antigravity`.
+Or install the whole plugin (server, skill and rules): `agy plugin install https://github.com/MikolajSapek/dojazdomat-mcp`. Skill only: `npx skills add MikolajSapek/dojazdomat-mcp -a antigravity`.
 
 **Qwen Code:** `qwen extensions install MikolajSapek/dojazdomat-mcp` (server plus context file). Server only: `qwen mcp add --transport http dojazdomat https://dojazdomat.pl/mcp`
 

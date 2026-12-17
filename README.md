@@ -40,8 +40,9 @@ A median is published only from a group of at least 20 ads, and the p25 to p75 r
 | Claude Code | Plugin from this repository, or `claude mcp add` | Available |
 | ChatGPT | Developer mode connector, URL `https://dojazdomat.pl/mcp` | OpenAI plugin directory: version 1.6.0 uploaded, domain verified, waiting for review |
 | Codex | Plugin from this repository | Available |
-| Cursor, Gemini CLI | Plugin from this repository | Available |
-| Any MCP client | Streamable HTTP, `https://dojazdomat.pl/mcp` | Listed in the [official MCP registry](https://registry.modelcontextprotocol.io) as `io.github.MikolajSapek/dojazdomat` 1.6.0 |
+| Cursor, Gemini CLI, Qwen Code | Plugin or extension from this repository | Available |
+| Google Antigravity, OpenCode, Amp, Cline, Warp, JetBrains | Add the server by URL (snippets below) | Available |
+| Any MCP client | Streamable HTTP, `https://dojazdomat.pl/mcp` | Listed in the [official MCP registry](https://registry.modelcontextprotocol.io) as `io.github.MikolajSapek/dojazdomat` 1.8.0 |
 
 In Claude, take Dojazdomat from the connectors directory: no URL needed. Elsewhere, add it by URL as shown below.
 
@@ -76,9 +77,47 @@ url = "https://dojazdomat.pl/mcp"
 
 **Cursor:** run `/add-plugin` in the agent chat and give this repository. Server only: add the `dojazdomat` entry from [`.mcp.json`](.mcp.json) to `.cursor/mcp.json`.
 
-**Gemini CLI:** `gemini extensions install https://github.com/MikolajSapek/dojazdomat-mcp`
+**Gemini CLI** (Code Assist Standard/Enterprise or API key; personal accounts moved to Antigravity in June 2026): `gemini extensions install https://github.com/MikolajSapek/dojazdomat-mcp`
 
-**Other clients:** [`plugin.json`](plugin.json) and [`mcp.json`](mcp.json) follow the Agent Plugins 1.0.0 format. Any client that speaks MCP over Streamable HTTP can connect to the endpoint directly.
+**Google Antigravity** (App, IDE and `agy` CLI): add the server to `~/.gemini/config/mcp_config.json` (all projects) or `.agents/mcp_config.json` (one workspace):
+
+```json
+{
+  "mcpServers": {
+    "dojazdomat": {
+      "serverUrl": "https://dojazdomat.pl/mcp"
+    }
+  }
+}
+```
+
+Skill: `npx skills add MikolajSapek/dojazdomat-mcp -a antigravity`.
+
+**Qwen Code:** `qwen extensions install MikolajSapek/dojazdomat-mcp` (server plus context file). Server only: `qwen mcp add --transport http dojazdomat https://dojazdomat.pl/mcp`
+
+**OpenCode:** `opencode mcp add dojazdomat --url https://dojazdomat.pl/mcp`, or in `opencode.jsonc`:
+
+```json
+{
+  "mcp": {
+    "servers": {
+      "dojazdomat": { "type": "remote", "url": "https://dojazdomat.pl/mcp" }
+    }
+  }
+}
+```
+
+**Amp:** `amp mcp add dojazdomat https://dojazdomat.pl/mcp`
+
+**Cline:** MCP Servers, Configure MCP Servers, then add the entry from [`llms-install.md`](llms-install.md) (`"type": "streamableHttp"`).
+
+**Warp:** Settings, Agents, MCP servers, Add, Streamable HTTP server, URL `https://dojazdomat.pl/mcp`.
+
+**JetBrains AI Assistant:** Settings, Tools, AI Assistant, Model Context Protocol (MCP), Add, HTTP, then paste `{"mcpServers":{"dojazdomat":{"url":"https://dojazdomat.pl/mcp"}}}`.
+
+**Skill in other agents** (OpenCode, Amp, Goose, Kilo Code, Warp and others that read `.agents/skills`): `npx skills add MikolajSapek/dojazdomat-mcp`
+
+**Anything else:** [`plugin.json`](plugin.json) and [`mcp.json`](mcp.json) follow the Agent Plugins 1.0.0 format. Any client that speaks MCP over Streamable HTTP can connect to the endpoint directly.
 
 ## What the plugin does on your machine
 

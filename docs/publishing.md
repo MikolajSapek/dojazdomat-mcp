@@ -35,7 +35,7 @@ Use these wherever a form asks for them.
 
 | Platform | Listed now | Kit ready | Blocked by |
 |---|---|---|---|
-| Official MCP registry | yes, 1.6.0 | done | |
+| Official MCP registry | yes, 1.8.0 | done | |
 | Glama | yes, 11 tools | nothing to do | |
 | Claude plugin directory | no | yes | push to `main` |
 | Claude connectors directory | yes, published 2026-12-11 | done | |

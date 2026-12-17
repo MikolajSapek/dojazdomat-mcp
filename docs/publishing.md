@@ -2,7 +2,7 @@
 
 Maintainer's guide: where Dojazdomat can be listed, what each directory asks for and the text to paste. Nothing here is submitted automatically. Listing statuses were checked on 2026-11-30.
 
-Before any submission: deploy server 1.4.0 and the site (tool titles, `/regulamin`, the OpenAI token route), then merge this version to `main` and push. Until the deploy the live server reports 1.3.0 without titles and `https://dojazdomat.pl/regulamin` is 404.
+Live state (checked 2026-12-17): server 1.8.0, 13 tools, every tool has a `title` and the read-only hints.
 
 ## Shared texts
 
@@ -36,7 +36,7 @@ Use these wherever a form asks for them.
 | Platform | Listed now | Kit ready | Blocked by |
 |---|---|---|---|
 | Official MCP registry | yes, 1.8.0 | done | |
-| Glama | yes, 11 tools | nothing to do | |
+| Glama | yes, 13 tools, TDQS A 3.7 | nothing to do | |
 | Claude plugin directory | no | yes | push to `main` |
 | Claude connectors directory | yes, published 2026-12-11 | done | |
 | OpenAI (ChatGPT and Codex) | draft 1.6.0 uploaded 2026-12-11; domain verified, MCP scan 11 tools, no findings | zip builds (auth type none added to the upload copy) | owner presses Submit for review; demo video if asked |
@@ -45,7 +45,7 @@ Use these wherever a form asks for them.
 | cursor.directory | hidden, scan failed | yes | Cursor admin re-run, issue 496 |
 | Gemini CLI gallery | no | yes | push, repository topic, tag |
 | Docker MCP Catalog | no | draft entry | pull request by the owner |
-| Cline MCP Marketplace | no | draft issue | owner files the issue; remote-only may be refused |
+| Cline MCP Marketplace | submitted: cline/mcp-marketplace#4958 (2026-12-17) | `llms-install.md` in the repo | wait for review; remote-only may be refused |
 | Smithery | not found | command ready | Smithery login |
 | mcp.so | no | form texts | owner submits the form |
 | PulseMCP | not verified | form texts | site blocks automated checks |
@@ -66,8 +66,7 @@ Use these wherever a form asks for them.
 ## Claude connectors directory (remote MCP server)
 
 - **Submit at:** `https://claude.ai/directory/manage`, Submit new, MCP connector. Docs: `https://claude.com/docs/connectors/building/submission.md`.
-- **Blocker:** the docs require that every tool has a `title` and a `readOnlyHint` or `destructiveHint`. Server 1.4.0 sends both; the live server (1.3.0) sends the hints but no `title`. Deploy 1.4.0, check `tools/list` live, then submit.
-- **Titles in 1.4.0:** `find_place` Find a place; `commute_time` Commute time; `rent_stats` Rent statistics near a point; `list_offers` Rental ads near a point; `rank_neighborhoods` Rank neighborhoods for a workplace; `rank_for_two` Rank neighborhoods for two workplaces; `compare_neighborhoods` Compare neighborhoods; `reachable_neighborhoods` Neighborhoods within N minutes; `rent_trend` Rent trend; `rank_office_locations` Rank offices for a team; `dataset_info` Data sources and dates.
+- **Titles (since 1.4.0; `map_layers` came later):** `find_place` Find a place; `commute_time` Commute time; `rent_stats` Rent statistics near a point; `list_offers` Rental ads near a point; `rank_neighborhoods` Rank neighborhoods for a workplace; `rank_for_two` Rank neighborhoods for two workplaces; `compare_neighborhoods` Compare neighborhoods; `reachable_neighborhoods` Neighborhoods within N minutes; `rent_trend` Rent trend; `rank_office_locations` Rank offices for a team; `dataset_info` Data sources and dates.
 - **Step 1, Connection:** `https://dojazdomat.pl/mcp`
 - **Step 3, Listing:** name `Dojazdomat`; one-liner: the one line above; description: the long description; categories: pick up to five from the portal's list (travel and data fit best); documentation, privacy and support: the shared links; icon: `.claude-plugin/icon.png`; slug `dojazdomat` (permanent once published).
 - **Step 4, Use cases:** the use cases above. Users need nothing before connecting. The connector reads data only.
@@ -81,7 +80,7 @@ Use these wherever a form asks for them.
 ## OpenAI: ChatGPT and Codex directory
 
 - **Submit at:** OpenAI Platform, Plugins, Upload new or existing plugin.
-- **Upload:** `dist/dojazdomat-1.4.0-openai.zip`, built by `scripts/package.sh` from tracked files: `.codex-plugin/plugin.json` merged with `openai/codex-overlay.json`, `.mcp.json`, `skills/`, `assets/logo.svg`, `README.md`, `LICENSE`, `PRIVACY.md`, `TERMS.md`.
+- **Upload:** `dist/dojazdomat-<version>-openai.zip`, built by `scripts/package.sh` from tracked files: `.codex-plugin/plugin.json` merged with `openai/codex-overlay.json`, `.mcp.json`, `skills/`, `assets/logo.svg`, `README.md`, `LICENSE`, `PRIVACY.md`, `TERMS.md`.
 - **Listing fields:** all in `.codex-plugin/plugin.json` under `interface`. Category `Travel`; `Data & Analytics` is the alternative.
 - **Review test cases:** 5 positive and 3 negative in `openai/codex-overlay.json`, each checked against the live server on 2026-11-30.
 - **Prerequisites the owner must do:**
@@ -122,12 +121,12 @@ Checked locally with codex-cli 0.172.0 in a temporary `CODEX_HOME`: the plugin i
 
 ## Official MCP registry, VS Code, GitHub
 
-- **Official registry:** `io.github.MikolajSapek/dojazdomat` 1.3.0 is active and latest. `mcp-publisher validate` (1.8.1) accepts the current `server.json`. After the 1.4.0 deploy: `cd ops/mcp-registry && mcp-publisher publish` in the site repo.
+- **Official registry:** `io.github.MikolajSapek/dojazdomat` 1.8.0 is active and latest. Publish a new version with `cd ops/mcp-registry && mcp-publisher publish` in the site repo.
 - **GitHub MCP registry:** `https://github.com/mcp/io.github.MikolajSapek/dojazdomat` is 404 and its API does not return the server. No self-serve submission path was found in the docs. Not verified whether VS Code reads the official registry directly.
 
 ## Glama
 
-Listed at `https://glama.ai/mcp/connectors/io.github.MikolajSapek/dojazdomat`: healthy, 11 tools, the 1.3.0 description. It follows the official registry. The page does not show a version number.
+Listed at `https://glama.ai/mcp/connectors/io.github.MikolajSapek/dojazdomat`: healthy, 13 tools, the 1.8.0 description, TDQS A 3.7 (2026-12-12). It follows the official registry. The page does not show a version number.
 
 ## Docker MCP Catalog
 

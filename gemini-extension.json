@@ -1,6 +1,6 @@
 {
   "name": "dojazdomat",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "description": "Warsaw and Kraków commute times, rent medians and links to rental ads for AI assistants: rank neighborhoods for a workplace, compare areas and rank offices from staff postcodes.",
   "mcpServers": {
     "dojazdomat": {

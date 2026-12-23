@@ -30,7 +30,7 @@ for server in cfg["mcpServers"].values():
 json.dump(cfg, open(path, "w"), indent=2)
 PY
 grep -q "REPLACE-WITH-DEMO-VIDEO" openai/codex-overlay.json \
-  && echo "WARNING: demo_recording_url is still the placeholder; set the real video URL before upload" >&2
+  && echo "NOTE: demo_recording_url is the placeholder, as in the published 1.6.0; set a real video URL only if OpenAI asks" >&2
 mkdir -p dist
 rm -f "${out}"
 (cd "${stage}" && find . -type f ! -name '.DS_Store' | sed 's#^\./##' | sort | zip -q -X "${REPO_ROOT}/${out}" -@)

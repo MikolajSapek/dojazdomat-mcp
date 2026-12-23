@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "dojazdomat",
   "displayName": "Dojazdomat",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "description": "Warsaw and Kraków commute times, rent medians and links to rental ads for AI assistants: rank neighborhoods for a workplace, compare areas and rank offices from staff postcodes.",
   "author": {
     "name": "Mikołaj Sapek",

@@ -10,7 +10,7 @@
       "name": "dojazdomat",
       "source": "./",
       "description": "Warsaw and Kraków commute times, rent medians and links to rental ads for AI assistants: rank neighborhoods for a workplace, compare areas and rank offices from staff postcodes.",
-      "version": "1.8.0"
+      "version": "1.9.0"
     }
   ]
 }

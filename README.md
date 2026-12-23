@@ -36,14 +36,14 @@ A median is published only from a group of at least 20 ads, and the p25 to p75 r
 |---|---|---|
 | Claude (claude.ai, desktop, mobile) | Explore, Plugins, filter Connectors, search **Dojazdomat**, Connect | Published in the Claude connectors directory (2026-12-11) |
 | Claude Code | Plugin from this repository, or `claude mcp add` | Available |
-| ChatGPT | Developer mode connector, URL `https://dojazdomat.pl/mcp` | Published in the OpenAI plugin directory (version 1.6.0, seen 2026-12-22) |
+| ChatGPT | [Plugins](https://chatgpt.com/plugins), search **Dojazdomat** | Published in the OpenAI plugin directory |
 | Codex | Plugin from this repository | Available |
 | Cursor, Gemini CLI, Qwen Code | Plugin or extension from this repository | Available |
 | Google Antigravity | Plugin from this repository (`agy plugin install`), or the server by URL | Available; submitted to the Antigravity marketplace |
 | OpenCode, Amp, Cline, Warp, JetBrains | Add the server by URL (snippets below) | Available |
 | Any MCP client | Streamable HTTP, `https://dojazdomat.pl/mcp` | Listed in the [official MCP registry](https://registry.modelcontextprotocol.io) as `io.github.MikolajSapek/dojazdomat` |
 
-In Claude, take Dojazdomat from the connectors directory: no URL needed. Elsewhere, add it by URL as shown below.
+In Claude and ChatGPT, take Dojazdomat from their directory: no URL needed. Elsewhere, add it by URL as shown below.
 
 ## Install
 
@@ -72,7 +72,7 @@ Server only, in `~/.codex/config.toml`:
 url = "https://dojazdomat.pl/mcp"
 ```
 
-**ChatGPT:** Settings, Apps & Connectors, Advanced, Developer mode, then Create: URL `https://dojazdomat.pl/mcp`, no authentication.
+**ChatGPT:** open [Plugins](https://chatgpt.com/plugins), search Dojazdomat and add it. Manual alternative: Settings, Apps & Connectors, Advanced, Developer mode, then Create: URL `https://dojazdomat.pl/mcp`, no authentication.
 
 **Cursor:** run `/add-plugin` in the agent chat and give this repository. Server only: add the `dojazdomat` entry from [`.mcp.json`](.mcp.json) to `.cursor/mcp.json`.
 

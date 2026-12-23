@@ -35,7 +35,7 @@ The published version is 1.6.0 (seen 2026-12-22). Its texts speak only about War
 
 - **Release notes:** 1.9.0, changes since 1.6.0. Kraków joins Warsaw: every tool takes an optional city argument (warszawa or krakow, default warszawa). The server returns data only, with no map in the chat: 11 read-only tools with typed results. Every ad has a ready link and a price text, rankings add one ad from each of the top 5 neighborhoods, and rent results carry the date of the data. The skill and the listing texts cover both cities.
 - **Test cases:** `openai/codex-overlay.json` has 5 positive cases (one is a Kraków commute time with `city` krakow) and 3 negative cases (Berlin, a booking request, a haiku).
-- **Demo video:** `demo_recording_url` is still a placeholder. The 1.6.0 zip had the same placeholder and 1.6.0 was published, so upload as it is. If the form or a reviewer asks for the video, see "Demo video" in `docs/publishing.md`.
+- **Demo video:** `demo_recording_url` is still a placeholder. The local 1.6.0 build has the same placeholder and 1.6.0 was published, so try the upload as it is. If the form or a reviewer asks for the video, see "Demo video" in `docs/publishing.md`.
 
 ## Claude directory (`https://claude.ai/directory/manage`)
 

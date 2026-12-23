@@ -82,11 +82,11 @@ Use these wherever a form asks for them.
 - **Submit at:** OpenAI Platform, Plugins, Upload new or existing plugin.
 - **Upload:** `dist/dojazdomat-<version>-openai.zip`, built by `scripts/package.sh` from tracked files: `.codex-plugin/plugin.json` merged with `openai/codex-overlay.json`, `.mcp.json`, `skills/`, `assets/logo.svg`, `README.md`, `LICENSE`, `PRIVACY.md`, `TERMS.md`.
 - **Listing fields:** all in `.codex-plugin/plugin.json` under `interface`. Category `Travel`; `Data & Analytics` is the alternative.
-- **Review test cases:** 5 positive and 3 negative in `openai/codex-overlay.json`, each checked against the live server 1.9.0 on 2026-12-23.
+- **Review test cases:** 5 positive and 3 negative in `openai/codex-overlay.json`. The tool calls behind the positive cases and the Berlin case were run on the live server 1.9.0 on 2026-12-23; the booking and haiku cases need no tool call.
 - **Prerequisites the owner must do:**
   1. Organisation owner with completed individual or business verification, in a global (not EU) data-residency project.
   2. Domain verification: serve the token from the portal as plain text at `https://dojazdomat.pl/.well-known/openai-apps-challenge` (done: the domain is verified). The token is in `~/dojazdomat/secrets/openai-apps-challenge.txt` on the server.
-  3. Demo video: optional so far. `demo_recording_url` is a placeholder; the 1.6.0 zip had it too and 1.6.0 was published. If the form or a reviewer asks for the video: record the five positive cases, host the MP4 on an https URL, replace `https://example.com/REPLACE-WITH-DEMO-VIDEO.mp4` in `openai/codex-overlay.json` and run `scripts/package.sh` again.
+  3. Demo video: optional so far. `demo_recording_url` is a placeholder; the local 1.6.0 build (2026-12-11) has it too and 1.6.0 was published. Whether a URL was typed into the portal is not known. If the form or a reviewer asks for the video: record the five positive cases, host the MP4 on an https URL, replace `https://example.com/REPLACE-WITH-DEMO-VIDEO.mp4` in `openai/codex-overlay.json` and run `scripts/package.sh` again.
   4. Terms URL: `https://dojazdomat.pl/regulamin` (in Polish; live after the site deploy). If the reviewer asks for English, use `TERMS.md` on `main`.
   5. Rate limit: ChatGPT calls from few IP addresses; 60 requests per minute per IP can throttle many users at once. Raise `DOJAZDOMAT_RATE_PER_MIN` on the server if that happens; the shared limit of 600 per minute still protects the host.
 - **After upload:** check that the MCPs tab says the server is referenced, resolve findings, attest, submit. After approval press Publish plugin.

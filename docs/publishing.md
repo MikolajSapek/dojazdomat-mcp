@@ -10,7 +10,7 @@ Use these wherever a form asks for them.
 
 - **Name:** Dojazdomat
 - **Slug or package name:** `dojazdomat`
-- **Tagline, 30 characters:** Warsaw, Kraków rent vs commute
+- **Tagline:** Rent vs commute in two cities
 - **One line, 94 characters (the MCP registry allows 100):** Warsaw and Kraków commute times, rent medians and ad links; rank offices from staff postcodes.
 - **Short description:** Warsaw and Kraków commute times, rent medians and links to rental ads for AI assistants: rank neighborhoods for a workplace, compare areas and rank offices from staff postcodes.
 - **Long description:** the `interface.longDescription` field in `.codex-plugin/plugin.json`.
@@ -39,7 +39,7 @@ Use these wherever a form asks for them.
 | Glama | yes, TDQS A 3.7 (2026-12-12, server 1.8.0) | nothing to do | |
 | Claude plugin directory | no | yes | push to `main` |
 | Claude connectors directory | yes, published 2026-12-11 | done | |
-| OpenAI (ChatGPT and Codex) | yes, 1.6.0 published (seen 2026-12-22) | 1.9.0 ready to upload: `scripts/package.sh` builds the zip, no hand edits | owner uploads the zip, rescans the MCP and submits; demo video only if asked |
+| OpenAI (ChatGPT and Codex) | yes, 1.6.0 published (seen 2026-12-22) | 1.9.1 ready to upload: `scripts/package.sh` builds the zip, no hand edits | owner uploads the zip, rescans the MCP and submits; demo video only if asked |
 | Codex marketplace from GitHub | no | yes | push to `main` |
 | Cursor Marketplace | no | entry text ready | publisher application pending |
 | cursor.directory | hidden, scan failed | yes | Cursor admin re-run, issue 496 |

@@ -2,6 +2,10 @@
 
 The plugin version follows the version of the Dojazdomat MCP server.
 
+## [1.9.1]
+
+- Listing texts only: the long description is split into sections and the tagline is shorter. The server stays at 1.9.0.
+
 ## [1.9.0]
 
 - Data only. Server 1.9.0 has 11 tools: `show_map` and `map_layers` are gone, and the map stays on dojazdomat.pl.

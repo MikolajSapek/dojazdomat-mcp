@@ -55,7 +55,7 @@
         "demo_recording_url": "https://example.com/REPLACE-WITH-DEMO-VIDEO.mp4"
       },
       "publication": {
-        "release_notes": "1.9.0, changes since 1.6.0. Kraków joins Warsaw: every tool takes an optional city argument (warszawa or krakow, default warszawa). The server returns data only, with no map in the chat: 11 read-only tools with typed results. Every ad has a ready link and a price text, rankings add one ad from each of the top 5 neighborhoods, and rent results carry the date of the data. The skill and the listing texts cover both cities."
+        "release_notes": "1.9.1, changes since 1.6.0. Kraków joins Warsaw: every tool takes an optional city argument (warszawa or krakow, default warszawa). The server returns data only, with no map in the chat: 11 read-only tools with typed results. Every ad has a ready link and a price text, rankings add one ad from each of the top 5 neighborhoods, and rent results carry the date of the data. The skill and the listing texts cover both cities."
       }
     }
   }

@@ -6,7 +6,7 @@
 
 **Commute time and rent in Warsaw and Kraków, inside your AI assistant.**
 
-[![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=for-the-badge)](https://chatgpt.com/plugins)
+[![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=for-the-badge)](https://chatgpt.com/plugins/plugin_asdk_app_6b1c601613c48191850341a7fec823ce)
 [![Claude](https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=claude&logoColor=white)](#get-it)
 [![Live map](https://img.shields.io/badge/Live_map-0D1014?style=for-the-badge)](https://dojazdomat.pl)
 
@@ -43,7 +43,7 @@ More to ask:
 
 | Where | How |
 |---|---|
-| **ChatGPT** | Open [Plugins](https://chatgpt.com/plugins), search **Dojazdomat** and add it |
+| **ChatGPT** | Open [Dojazdomat in the ChatGPT directory](https://chatgpt.com/plugins/plugin_asdk_app_6b1c601613c48191850341a7fec823ce) and connect it |
 | **Claude** (web, desktop, mobile) | Explore, Plugins, filter Connectors, search **Dojazdomat**, Connect |
 | **Claude Code** | Two commands below |
 | **Codex** | Two commands below |

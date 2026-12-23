@@ -30,7 +30,7 @@ Add this entry to `cline_mcp_settings.json` (MCP Servers, Configure, Configure M
 1. Call `dataset_info`. It returns the date of the data and its sources.
 2. Call `find_place` with `query` set to `Rondo Daszyńskiego`. It returns stops and neighborhoods in Warsaw with lat/lon.
 
-If both calls answer, the server is ready. Usage notes for the assistant are in `skills/dojazdomat/SKILL.md` in this repository: start with `find_place`, pass `city` (`warszawa` or `krakow`), and ask the user how they commute before ranking neighborhoods.
+If both calls answer, the server is ready. Usage notes for the assistant are in `skills/dojazdomat/SKILL.md` in this repository: start with `find_place`, pass `city` (`warszawa` or `krakow`), and ask the user how they commute before ranking neighborhoods. The server returns data only: show results as a table, copy each ad's `link` as is and state the date from `asOf`.
 
 ## Limits
 

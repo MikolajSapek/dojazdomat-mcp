@@ -1,8 +1,8 @@
 # Publishing guide
 
-Maintainer's guide: where Dojazdomat can be listed, what each directory asks for and the text to paste. Nothing here is submitted automatically. Listing statuses were checked on 2026-11-30.
+Maintainer's guide: where Dojazdomat can be listed, what each directory asks for and the text to paste. Nothing here is submitted automatically. Listing statuses were checked on 2026-11-30 unless a row gives another date. Texts for the current update: `docs/listing-update-1.9.0.md`.
 
-Live state (checked 2026-12-17): server 1.8.0, 13 tools, every tool has a `title` and the read-only hints.
+Live state (checked 2026-12-23): server 1.9.0, 11 tools, every tool has a `title`, the read-only hints and an output schema. The server returns data only.
 
 ## Shared texts
 
@@ -35,11 +35,11 @@ Use these wherever a form asks for them.
 
 | Platform | Listed now | Kit ready | Blocked by |
 |---|---|---|---|
-| Official MCP registry | yes, 1.8.0 | done | |
-| Glama | yes, 13 tools, TDQS A 3.7 | nothing to do | |
+| Official MCP registry | yes, 1.8.0 (checked 2026-12-23) | 1.9.0 `server.json` in the site repo | owner publishes 1.9.0 |
+| Glama | yes, TDQS A 3.7 (2026-12-12, server 1.8.0) | nothing to do | |
 | Claude plugin directory | no | yes | push to `main` |
 | Claude connectors directory | yes, published 2026-12-11 | done | |
-| OpenAI (ChatGPT and Codex) | draft 1.6.0 uploaded 2026-12-11; domain verified, MCP scan 11 tools, no findings | zip builds (auth type none added to the upload copy) | owner presses Submit for review; demo video if asked |
+| OpenAI (ChatGPT and Codex) | yes, 1.6.0 published (seen 2026-12-22) | 1.9.0 ready to upload: `scripts/package.sh` builds the zip, no hand edits | owner uploads the zip, rescans the MCP and submits; demo video only if asked |
 | Codex marketplace from GitHub | no | yes | push to `main` |
 | Cursor Marketplace | no | entry text ready | publisher application pending |
 | cursor.directory | hidden, scan failed | yes | Cursor admin re-run, issue 496 |
@@ -66,7 +66,7 @@ Use these wherever a form asks for them.
 ## Claude connectors directory (remote MCP server)
 
 - **Submit at:** `https://claude.ai/directory/manage`, Submit new, MCP connector. Docs: `https://claude.com/docs/connectors/building/submission.md`.
-- **Titles (since 1.4.0; `map_layers` came later):** `find_place` Find a place; `commute_time` Commute time; `rent_stats` Rent statistics near a point; `list_offers` Rental ads near a point; `rank_neighborhoods` Rank neighborhoods for a workplace; `rank_for_two` Rank neighborhoods for two workplaces; `compare_neighborhoods` Compare neighborhoods; `reachable_neighborhoods` Neighborhoods within N minutes; `rent_trend` Rent trend; `rank_office_locations` Rank offices for a team; `dataset_info` Data sources and dates.
+- **Titles (since 1.4.0):** `find_place` Find a place; `commute_time` Commute time; `rent_stats` Rent statistics near a point; `list_offers` Rental ads near a point; `rank_neighborhoods` Rank neighborhoods for a workplace; `rank_for_two` Rank neighborhoods for two workplaces; `compare_neighborhoods` Compare neighborhoods; `reachable_neighborhoods` Neighborhoods within N minutes; `rent_trend` Rent trend; `rank_office_locations` Rank offices for a team; `dataset_info` Data sources and dates.
 - **Step 1, Connection:** `https://dojazdomat.pl/mcp`
 - **Step 3, Listing:** name `Dojazdomat`; one-liner: the one line above; description: the long description; categories: pick up to five from the portal's list (travel and data fit best); documentation, privacy and support: the shared links; icon: `.claude-plugin/icon.png`; slug `dojazdomat` (permanent once published).
 - **Step 4, Use cases:** the use cases above. Users need nothing before connecting. The connector reads data only.
@@ -82,11 +82,11 @@ Use these wherever a form asks for them.
 - **Submit at:** OpenAI Platform, Plugins, Upload new or existing plugin.
 - **Upload:** `dist/dojazdomat-<version>-openai.zip`, built by `scripts/package.sh` from tracked files: `.codex-plugin/plugin.json` merged with `openai/codex-overlay.json`, `.mcp.json`, `skills/`, `assets/logo.svg`, `README.md`, `LICENSE`, `PRIVACY.md`, `TERMS.md`.
 - **Listing fields:** all in `.codex-plugin/plugin.json` under `interface`. Category `Travel`; `Data & Analytics` is the alternative.
-- **Review test cases:** 5 positive and 3 negative in `openai/codex-overlay.json`, each checked against the live server on 2026-11-30.
+- **Review test cases:** 5 positive and 3 negative in `openai/codex-overlay.json`. The tool calls behind the positive cases and the Berlin case were run on the live server 1.9.0 on 2026-12-23; the booking and haiku cases need no tool call.
 - **Prerequisites the owner must do:**
   1. Organisation owner with completed individual or business verification, in a global (not EU) data-residency project.
-  2. Domain verification: serve the token from the portal as plain text at `https://dojazdomat.pl/.well-known/openai-apps-challenge` (404 today). The Caddy route is prepared in the site repo: put the token in `~/dojazdomat/secrets/openai-apps-challenge.txt` on the server.
-  3. Demo video: record the five positive cases, host the MP4 on an https URL and replace `https://example.com/REPLACE-WITH-DEMO-VIDEO.mp4` in `openai/codex-overlay.json`. `scripts/package.sh` warns while the placeholder is there.
+  2. Domain verification: serve the token from the portal as plain text at `https://dojazdomat.pl/.well-known/openai-apps-challenge` (done: the domain is verified). The token is in `~/dojazdomat/secrets/openai-apps-challenge.txt` on the server.
+  3. Demo video: optional so far. `demo_recording_url` is a placeholder; the local 1.6.0 build (2026-12-11) has it too and 1.6.0 was published. Whether a URL was typed into the portal is not known. If the form or a reviewer asks for the video: record the five positive cases, host the MP4 on an https URL, replace `https://example.com/REPLACE-WITH-DEMO-VIDEO.mp4` in `openai/codex-overlay.json` and run `scripts/package.sh` again.
   4. Terms URL: `https://dojazdomat.pl/regulamin` (in Polish; live after the site deploy). If the reviewer asks for English, use `TERMS.md` on `main`.
   5. Rate limit: ChatGPT calls from few IP addresses; 60 requests per minute per IP can throttle many users at once. Raise `DOJAZDOMAT_RATE_PER_MIN` on the server if that happens; the shared limit of 600 per minute still protects the host.
 - **After upload:** check that the MCPs tab says the server is referenced, resolve findings, attest, submit. After approval press Publish plugin.
@@ -121,12 +121,12 @@ Checked locally with codex-cli 0.172.0 in a temporary `CODEX_HOME`: the plugin i
 
 ## Official MCP registry, VS Code, GitHub
 
-- **Official registry:** `io.github.MikolajSapek/dojazdomat` 1.8.0 is active and latest. Publish a new version with `cd ops/mcp-registry && mcp-publisher publish` in the site repo.
+- **Official registry:** `io.github.MikolajSapek/dojazdomat` 1.8.0 is active and latest (checked 2026-12-23). Publish a new version with `cd ops/mcp-registry && mcp-publisher publish` in the site repo.
 - **GitHub MCP registry:** `https://github.com/mcp/io.github.MikolajSapek/dojazdomat` is 404 and its API does not return the server. No self-serve submission path was found in the docs. Not verified whether VS Code reads the official registry directly.
 
 ## Glama
 
-Listed at `https://glama.ai/mcp/connectors/io.github.MikolajSapek/dojazdomat`: healthy, 13 tools, the 1.8.0 description, TDQS A 3.7 (2026-12-12). It follows the official registry. The page does not show a version number.
+Listed at `https://glama.ai/mcp/connectors/io.github.MikolajSapek/dojazdomat`: healthy, TDQS A 3.7 (2026-12-12, when the server was 1.8.0 with 13 tools). It follows the official registry. The page does not show a version number.
 
 ## Docker MCP Catalog
 

@@ -4,7 +4,7 @@ Plugin for AI assistants that connects them to [Dojazdomat](https://dojazdomat.p
 
 The plugin holds two things: the address of the Dojazdomat MCP server and one skill that tells the assistant how to use it. The server is hosted by Dojazdomat. Nothing is installed or run on your computer.
 
-Endpoint: `https://dojazdomat.pl/mcp` (Streamable HTTP, no sign-in, read-only, 60 requests per minute per IP, 600 per minute for all clients together). Server version 1.8.0. Warsaw and Kraków; every tool takes an optional `city` argument (`warszawa`, the default, or `krakow`).
+Endpoint: `https://dojazdomat.pl/mcp` (Streamable HTTP, no sign-in, read-only, 60 requests per minute per IP, 600 per minute for all clients together). Server version 1.9.0. Warsaw and Kraków; every tool takes an optional `city` argument (`warszawa`, the default, or `krakow`).
 
 ## Tools
 
@@ -13,7 +13,7 @@ Endpoint: `https://dojazdomat.pl/mcp` (Streamable HTTP, no sign-in, read-only, 6
 | `find_place` | Transit stops and neighborhoods matching a name, with their lat/lon. Start here. |
 | `commute_time` | Minutes from home to work: public transport door to door (weekday 7 to 9), bike, walk or rush-hour car. |
 | `rent_stats` | Asking-rent statistics (number of ads, median, p25, p75) within a radius of a point. |
-| `list_offers` | Links to single rental ads near a point, cheapest first: price, rooms, area, neighborhood, portal, link. |
+| `list_offers` | Links to single rental ads near a point, cheapest first: a ready markdown `link`, `price_text`, rooms, area, neighborhood, portal. |
 | `rank_neighborhoods` | Neighborhoods ranked for one workplace: median rent, commute minutes, value score, monthly cost, Pareto flag. |
 | `rank_for_two` | Neighborhoods ranked for two people who work in two places, each with their own way of travel. |
 | `compare_neighborhoods` | 2 to 4 named neighborhoods side by side: median rent, range, number of ads, commute to a workplace. |
@@ -21,10 +21,8 @@ Endpoint: `https://dojazdomat.pl/mcp` (Streamable HTTP, no sign-in, read-only, 6
 | `rent_trend` | Median asking rent per day for the city, a district or a neighborhood, and the change over the period. |
 | `rank_office_locations` | Sample offices from finne.pl ranked by a team's commute, from the employees' postcodes. |
 | `dataset_info` | Data dates, sources, number of ads per portal, method notes and caveats. |
-| `show_map` | Draws a ranking, reach, comparison or offer list on an interactive map with the site's commute colours and rail lines, plus ad links under the map. The assistant calls it after its answer, when you ask for the map. |
-| `map_layers` | Data for that map only (commute colours, lines); hidden from the model in hosts that support MCP Apps. |
 
-**Answer first, map on request:** the assistant first gives its recommendation with `top_offers` (one ad link from each of the top 5 neighborhoods), asks whether you commute by public transport or by car when you did not say, and then asks whether to open the map. In clients that support MCP Apps (Claude, ChatGPT, VS Code) `show_map` draws the result with the commute colours, metro, tram and rail lines of dojazdomat.pl. Other clients get the same text and JSON. Offers never show their position, only the link.
+**How the answer looks:** the server returns data only, as typed JSON (every tool has an output schema). The assistant asks whether you commute by public transport or by car when you did not say, then gives its recommendation: a table of neighborhoods, `top_offers` (one ad link from each of the top 5 neighborhoods) and the date of the data (`asOf`). Offers never show their position, only the link. The map itself is on [dojazdomat.pl](https://dojazdomat.pl).
 
 Cities: pass `city` (`warszawa` or `krakow`) on every tool; names, coordinates and neighborhoods belong to the chosen city, and a point outside its area is rejected. Warsaw spans lat 51.98 to 52.48, lon 20.62 to 21.48; Kraków lat 49.92 to 50.15, lon 19.76 to 20.24.
 
@@ -38,12 +36,12 @@ A median is published only from a group of at least 20 ads, and the p25 to p75 r
 |---|---|---|
 | Claude (claude.ai, desktop, mobile) | Explore, Plugins, filter Connectors, search **Dojazdomat**, Connect | Published in the Claude connectors directory (2026-12-11) |
 | Claude Code | Plugin from this repository, or `claude mcp add` | Available |
-| ChatGPT | Developer mode connector, URL `https://dojazdomat.pl/mcp` | OpenAI plugin directory: version 1.6.0 uploaded, domain verified, waiting for review |
+| ChatGPT | Developer mode connector, URL `https://dojazdomat.pl/mcp` | Published in the OpenAI plugin directory (version 1.6.0, seen 2026-12-22) |
 | Codex | Plugin from this repository | Available |
 | Cursor, Gemini CLI, Qwen Code | Plugin or extension from this repository | Available |
 | Google Antigravity | Plugin from this repository (`agy plugin install`), or the server by URL | Available; submitted to the Antigravity marketplace |
 | OpenCode, Amp, Cline, Warp, JetBrains | Add the server by URL (snippets below) | Available |
-| Any MCP client | Streamable HTTP, `https://dojazdomat.pl/mcp` | Listed in the [official MCP registry](https://registry.modelcontextprotocol.io) as `io.github.MikolajSapek/dojazdomat` 1.8.0 |
+| Any MCP client | Streamable HTTP, `https://dojazdomat.pl/mcp` | Listed in the [official MCP registry](https://registry.modelcontextprotocol.io) as `io.github.MikolajSapek/dojazdomat` |
 
 In Claude, take Dojazdomat from the connectors directory: no URL needed. Elsewhere, add it by URL as shown below.
 

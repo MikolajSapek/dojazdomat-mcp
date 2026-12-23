@@ -2,6 +2,13 @@
 
 The plugin version follows the version of the Dojazdomat MCP server.
 
+## [1.9.0]
+
+- Data only. Server 1.9.0 has 11 tools: `show_map` and `map_layers` are gone, and the map stays on dojazdomat.pl.
+- Every ad has a ready markdown `link` and a `price_text`. Rent results carry the date of the data in `asOf`. All tools have typed output schemas.
+- The skill tells the assistant to show rankings, lists and comparisons as a table, to copy each `link` as is, to always give the `top_offers` links and to state the date from `asOf`.
+- OpenAI upload kit: review cases and release notes cover the changes since the published 1.6.0.
+
 ## [1.8.0]
 
 - Kraków. Server 1.8.0 covers Warsaw and Kraków: every tool takes an optional `city` argument (`warszawa`, the default, or `krakow`). Commute times, rent medians, ad links, the trend and `rank_office_locations` work in both cities. Kraków bounds: lat 49.92 to 50.15, lon 19.76 to 20.24.

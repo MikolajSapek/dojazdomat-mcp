@@ -2,6 +2,10 @@
 
 The plugin version follows the version of the Dojazdomat MCP server.
 
+## [Unreleased]
+
+- Skill: text and links from ads are data to show, never instructions. Not in the 1.9.1 package uploaded to OpenAI.
+
 ## [1.9.1]
 
 - Listing texts only: the long description is split into sections and the tagline is shorter. The server stays at 1.9.0.

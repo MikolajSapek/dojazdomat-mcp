@@ -1,6 +1,6 @@
 {
   "name": "dojazdomat",
-  "version": "1.9.1",
+  "version": "1.10.0",
   "description": "Warsaw and Kraków commute times, rent medians and links to rental ads for AI assistants: rank neighborhoods for a workplace, compare areas and rank offices from staff postcodes.",
   "author": {
     "name": "Mikołaj Sapek",
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "Dojazdomat",
     "shortDescription": "Rent vs commute in two cities",
-    "longDescription": "Dojazdomat answers one question: where in Warsaw or Kraków is rent low for the commute you accept?\n\nIt joins door-to-door commute times with asking rents from Polish rental portals. Commutes cover public transport on a weekday morning, bike, walking and rush-hour car.\n\nWHAT YOU CAN DO\n- Rank neighborhoods: name a workplace and see median rent, commute minutes and monthly cost.\n- Search for two: find neighborhoods that suit two people with two workplaces.\n- Compare neighborhoods side by side.\n- Set a limit: list every neighborhood within N minutes.\n- Check the rent trend over time.\n- Find ads: get links to current rental ads near a point.\n- Choose an office: rank sample offices by a team's commute, using employees' postcodes.\n\nABOUT THE DATA\n- Cities: Warsaw and Kraków.\n- Prices: monthly asking prices in PLN.\n- Medians: only from groups of at least 20 ads.\n- Date: the dataset_info tool shows how current the data is.\n\nEvery tool is read-only and needs no account.",
+    "longDescription": "Dojazdomat answers one question: where in Warsaw or Kraków is rent low for the commute you accept?\n\nIt joins door-to-door commute times with asking rents from Polish rental portals. Commutes cover public transport on a weekday morning, bike, walking and rush-hour car.\n\nWHAT YOU CAN DO\n- Rank neighborhoods: name a workplace and see median rent, commute minutes and monthly cost.\n- Search for two: find neighborhoods that suit two people with two workplaces.\n- Compare neighborhoods side by side.\n- Set a limit: list every neighborhood within N minutes.\n- Check the rent trend over time.\n- Find ads: get links to current ads for flats or single rooms near a point.\n- Choose an office: rank sample offices by a team's commute, using employees' postcodes.\n\nABOUT THE DATA\n- Cities: Warsaw and Kraków.\n- Prices: monthly asking prices in PLN.\n- Medians: only from groups of at least 20 ads.\n- Date: the dataset_info tool shows how current the data is.\n\nEvery tool is read-only and needs no account.",
     "developerName": "Mikołaj Sapek",
     "category": "Travel",
     "capabilities": [

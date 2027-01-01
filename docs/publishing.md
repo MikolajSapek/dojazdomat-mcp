@@ -1,8 +1,8 @@
 # Publishing guide
 
-Maintainer's guide: where Dojazdomat can be listed, what each directory asks for and the text to paste. Nothing here is submitted automatically. Listing statuses were checked on 2026-11-30 unless a row gives another date. Texts for the current update: `docs/listing-update-1.9.0.md`.
+Maintainer's guide: where Dojazdomat can be listed, what each directory asks for and the text to paste. Nothing here is submitted automatically. Listing statuses were checked on 2026-11-30 unless a row gives another date. Texts for the current update: `docs/listing-update-1.10.0.md`.
 
-Live state (checked 2026-12-23): server 1.9.0, 11 tools, every tool has a `title`, the read-only hints and an output schema. The server returns data only.
+Live state (checked 2027-01-01): server 1.10.0, 11 tools, every tool has a `title`, the read-only hints and an output schema. The server returns data only.
 
 ## Shared texts
 
@@ -35,11 +35,11 @@ Use these wherever a form asks for them.
 
 | Platform | Listed now | Kit ready | Blocked by |
 |---|---|---|---|
-| Official MCP registry | yes, 1.8.0 (checked 2026-12-23) | 1.9.0 `server.json` in the site repo | owner publishes 1.9.0 |
+| Official MCP registry | yes, 1.8.0 (checked 2026-12-23) | 1.10.0 `server.json` in the site repo | owner publishes 1.10.0 |
 | Glama | yes, TDQS A 3.7 (2026-12-12, server 1.8.0) | nothing to do | |
 | Claude plugin directory | no | yes | push to `main` |
 | Claude connectors directory | yes, published 2026-12-11 | done | |
-| OpenAI (ChatGPT and Codex) | yes, 1.6.0 published (seen 2026-12-22) | 1.9.1 ready to upload: `scripts/package.sh` builds the zip, no hand edits | owner uploads the zip, rescans the MCP and submits; demo video only if asked |
+| OpenAI (ChatGPT and Codex) | yes, 1.6.0 published (seen 2026-12-22) | 1.10.0 ready to upload: `scripts/package.sh` builds the zip, no hand edits | owner uploads the zip, rescans the MCP and submits; demo video only if asked |
 | Codex marketplace from GitHub | no | yes | push to `main` |
 | Cursor Marketplace | no | entry text ready | publisher application pending |
 | cursor.directory | hidden, scan failed | yes | Cursor admin re-run, issue 496 |

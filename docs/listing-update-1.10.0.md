@@ -1,6 +1,6 @@
-# Listing update 1.9.0 (Warsaw and Kraków, data only)
+# Listing update 1.10.0 (Warsaw and Kraków, data only, single rooms)
 
-Paste-ready texts for the OpenAI (ChatGPT and Codex) app listing and the Claude directory listing. Nothing here is submitted automatically. Do the updates after the server 1.9.0 is live (`https://dojazdomat.pl/mcp` reports version 1.9.0 and 11 tools) and this repository is pushed to `main`.
+Paste-ready texts for the OpenAI (ChatGPT and Codex) app listing and the Claude directory listing. Nothing here is submitted automatically. Do the updates after the server 1.10.0 is live (`https://dojazdomat.pl/mcp` reports version 1.10.0 and 11 tools) and this repository is pushed to `main`.
 
 ## Shared texts
 
@@ -24,7 +24,7 @@ WHAT YOU CAN DO
 - Compare neighborhoods side by side.
 - Set a limit: list every neighborhood within N minutes.
 - Check the rent trend over time.
-- Find ads: get links to current rental ads near a point.
+- Find ads: get links to current ads for flats or single rooms near a point.
 - Choose an office: rank sample offices by a team's commute, using employees' postcodes.
 
 ABOUT THE DATA
@@ -47,12 +47,12 @@ More Kraków prompts for the Claude listing: "How long does it take to get from 
 
 The published version is 1.6.0 (seen 2026-12-22). Its texts speak only about Warsaw.
 
-1. Build the zip: `scripts/package.sh` writes `dist/dojazdomat-1.9.1-openai.zip`. It adds "auth type none" to the upload copy of `.mcp.json`, so there is nothing to edit there.
+1. Build the zip: `scripts/package.sh` writes `dist/dojazdomat-1.10.0-openai.zip`. It adds "auth type none" to the upload copy of `.mcp.json`, so there is nothing to edit there.
 2. OpenAI Platform, Plugins, Dojazdomat, Upload new version, choose the zip. The listing fields, test cases and release notes come from the zip; the texts on this page are for any field the form leaves empty.
-3. MCP tab: press Rescan. It should list 11 read-only tools with a `city` argument and output schemas, and no map tools.
+3. MCP tab: press Rescan. It should list 11 read-only tools with a `city` argument (`kind` on seven of them) and output schemas, and no map tools.
 4. Submit for review. After approval press Publish plugin.
 
-- **Release notes:** 1.9.1, changes since 1.6.0. Kraków joins Warsaw: every tool takes an optional city argument (warszawa or krakow, default warszawa). The server returns data only, with no map in the chat: 11 read-only tools with typed results. Every ad has a ready link and a price text, rankings add one ad from each of the top 5 neighborhoods, and rent results carry the date of the data. The skill and the listing texts cover both cities.
+- **Release notes:** 1.10.0, changes since 1.6.0. Kraków joins Warsaw: every tool takes an optional city argument (warszawa or krakow, default warszawa). The server returns data only, with no map in the chat: 11 read-only tools with typed results. Single rooms: five tools take kind=room, and the median is then of the whole district. Every ad has a ready link and a price text, rankings add one ad from each of the top 5 neighborhoods, and rent results carry the date of the data. The skill and the listing texts cover both cities.
 - **Test cases:** `openai/codex-overlay.json` has 5 positive cases (one is a Kraków commute time with `city` krakow) and 3 negative cases (Berlin, a booking request, a haiku).
 - **Demo video:** `demo_recording_url` is still a placeholder. The local 1.6.0 build has the same placeholder and 1.6.0 was published, so try the upload as it is. If the form or a reviewer asks for the video, see "Demo video" in `docs/publishing.md`.
 
@@ -60,5 +60,5 @@ The published version is 1.6.0 (seen 2026-12-22). Its texts speak only about War
 
 - Open the Dojazdomat connector listing, Edit.
 - **Tagline, short and long description, example prompts:** the texts above.
-- **Release note:** "1.9.0: data only. The map in the chat is gone (11 read-only tools). Every ad has a ready link and a price text, rent results carry the date of the data, and all tools have typed output schemas. Warsaw and Kraków."
+- **Release note:** "1.9.0: data only. The map in the chat is gone (11 read-only tools). Single rooms: five tools take kind=room, and the median is then of the whole district. Every ad has a ready link and a price text, rent results carry the date of the data, and all tools have typed output schemas. Warsaw and Kraków."
 - **Plugin bundle:** push this repository, then press Re-validate; the manifests read 1.9.1.

@@ -42,6 +42,8 @@ not available, say that the Dojazdomat server is not connected instead of guessi
 3. **Drill down.** Around the neighborhood the user picks:
    - `rent_stats`: number of ads, median, p25 and p75 within a radius of a point.
    - `list_offers`: links to single rental ads near a point, cheapest first.
+   - Single rooms ("pokój do wynajęcia"): pass `kind="room"` to `rank_neighborhoods`, `reachable_neighborhoods`,
+     `compare_neighborhoods`, `rent_stats` or `list_offers`. The median is of the whole district, so say that; leave `rooms` out.
    - `rent_trend`: median asking rent per day for the city, a district or a neighborhood.
 4. **Offices.** `rank_office_locations` takes one postcode per employee (form NN-NNN) and
    ranks sample offices from finne.pl by the team's commute. Pass `city` and only postcodes of

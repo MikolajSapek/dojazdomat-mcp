@@ -152,6 +152,8 @@ All tools only read data.
 | `rank_office_locations` | Sample offices from finne.pl ranked by a team's commute, from the employees' postcodes. |
 | `dataset_info` | Data dates, sources, number of ads per portal, method notes and caveats. |
 
+For a single room instead of a flat, pass `kind="room"` to `rank_neighborhoods`, `reachable_neighborhoods`, `compare_neighborhoods`, `rent_stats` or `list_offers`. The median is then of the whole district.
+
 Suggested flow: `find_place`, then `rank_neighborhoods` or `compare_neighborhoods`, then `rent_stats` or `list_offers`.
 
 <details>
